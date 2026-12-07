@@ -69,7 +69,8 @@
       - DownloadSpec=true was passed (spec was just refreshed).
     Newly generated files are explicitly added to the Compile item group so they
     participate in the current compilation pass even on the very first build.
-    Requires the 'kiota' global tool: dotnet tool install -g Microsoft.OpenApi.Kiota
+    Kiota is pinned as a local tool (.config/dotnet-tools.json) so every machine generates the same
+    output; run `dotnet tool restore` once.
   -->
   <Target Name="RegenerateKiotaClient"
           BeforeTargets="CoreCompile"
@@ -87,10 +88,10 @@
 
     <Message Importance="high"
              Condition="'$(_NeedsGeneration)' == 'true'"
-             Text="[Fourthwall.Client.Generated] Running Kiota generation (requires 'kiota' global tool: dotnet tool install -g Microsoft.OpenApi.Kiota)..." />
+             Text="[Fourthwall.Client.Generated] Running Kiota generation (local tool; run 'dotnet tool restore' first)..." />
 
     <Exec Condition="'$(_NeedsGeneration)' == 'true'"
-          Command="kiota generate --language CSharp --openapi &quot;$(KiotaSpecFile)&quot; --output &quot;$(KiotaOutputDir)&quot; --namespace-name Fourthwall.Client.Generated --class-name FourthwallApiClient --clean-output" />
+          Command="dotnet kiota generate --language CSharp --openapi &quot;$(KiotaSpecFile)&quot; --output &quot;$(KiotaOutputDir)&quot; --namespace-name Fourthwall.Client.Generated --class-name FourthwallApiClient --clean-output" />
 
     <!-- Add generated files to Compile so a first-time generation isn't a two-pass affair. -->
     <ItemGroup Condition="'$(_NeedsGeneration)' == 'true'">
