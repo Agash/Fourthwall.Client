@@ -26,8 +26,8 @@ public sealed class FourthwallWebhookHandler : IFourthwallWebhookHandler
     /// <param name="signatureVerifier">The signature verifier used to validate webhook deliveries.</param>
     public FourthwallWebhookHandler(FourthwallWebhookSignatureVerifier signatureVerifier)
     {
-        _signatureVerifier =
-            signatureVerifier ?? throw new ArgumentNullException(nameof(signatureVerifier));
+        _signatureVerifier = signatureVerifier
+            ?? throw new ArgumentNullException(nameof(signatureVerifier));
     }
 
     /// <inheritdoc />
