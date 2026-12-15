@@ -189,7 +189,7 @@ dotnet run
 
 ## Requirements
 
-- .NET 10+
+- .NET 11 or .NET 10
 - Fourthwall shop credentials (for REST API calls) — optional if you only need webhook receiving
 
 ## License
