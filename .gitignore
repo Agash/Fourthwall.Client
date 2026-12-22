@@ -366,5 +366,8 @@ FodyWeavers.xsd
 # Test run output (coverage reports)
 TestResults/
 
+# Written by each client generation.
+.kiota.log
+
 # The coverage scope config is source, not a coverage report.
 !coverage.settings.xml
