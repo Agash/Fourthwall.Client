@@ -47,7 +47,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents
         {
         }
         /// <summary>
-        /// Get webhook events with pagination and optional filtering by webhook type
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get webhook events with pagination and optional filtering by one or more webhook types (repeat or comma-separate the `type` param). The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.WebhookEventV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.WebhookEventV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.WebhookEventV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get webhook events with pagination and optional filtering by webhook type
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get webhook events with pagination and optional filtering by one or more webhook types (repeat or comma-separate the `type` param). The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents
             return new global::Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents.WebhookEventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get webhook events with pagination and optional filtering by webhook type
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get webhook events with pagination and optional filtering by one or more webhook types (repeat or comma-separate the `type` param). The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WebhookEventsRequestBuilderGetQueryParameters 
@@ -102,28 +102,36 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents
             [QueryParameter("page")]
             public int? Page { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Number of elements per page. The maximum page size is 100 - larger values are capped at 100.</summary>
             [QueryParameter("size")]
             public int? Size { get; set; }
-            #pragma warning restore CS1591
             [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591
             [QueryParameter("type")]
-            public string? Type { get; set; }
+            public string[]? Type { get; set; }
             #pragma warning restore CS1591
 #nullable restore
 #else
             #pragma warning disable CS1591
             [QueryParameter("type")]
-            public string Type { get; set; }
+            public string[] Type { get; set; }
             #pragma warning restore CS1591
 #endif
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             #pragma warning disable CS1591
             [QueryParameter("type")]
-            public global::Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents.GetTypeQueryParameterType? TypeAsGetTypeQueryParameterType { get; set; }
+            public global::Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents.GetTypeQueryParameterType[]? TypeAsGetTypeQueryParameterType { get; set; }
             #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("type")]
+            public global::Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents.GetTypeQueryParameterType[] TypeAsGetTypeQueryParameterType { get; set; }
+            #pragma warning restore CS1591
+#endif
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

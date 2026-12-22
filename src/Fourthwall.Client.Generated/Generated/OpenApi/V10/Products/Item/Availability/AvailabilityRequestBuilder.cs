@@ -35,7 +35,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Availability
         {
         }
         /// <summary>
-        /// Updates a product (offer) availability
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Updates a product (offer) availability
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1"/></returns>
         /// <param name="body">The request body</param>
@@ -55,7 +55,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Availability
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a product (offer) availability
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Updates a product (offer) availability
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

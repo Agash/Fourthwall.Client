@@ -46,6 +46,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public string PublicDomain { get; set; }
 #endif
+        /// <summary>The status property</summary>
+        public global::Fourthwall.Client.Generated.Models.Openapi.Model.ShopV1_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ShopV1"/> and sets the default values.
         /// </summary>
@@ -75,6 +77,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "publicDomain", n => { PublicDomain = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.ShopV1_status>(); } },
             };
         }
         /// <summary>
@@ -88,6 +91,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("publicDomain", PublicDomain);
+            writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.ShopV1_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

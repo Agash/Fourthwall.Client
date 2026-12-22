@@ -34,7 +34,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.GiveawayLinks.Packages.Item
         {
         }
         /// <summary>
-        /// Returns all giveaway links for packageId
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all giveaway links for packageId
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayLinksV1.GiveawayLinksV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.GiveawayLinks.Packages.Item
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayLinksV1.GiveawayLinksV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayLinksV1.GiveawayLinksV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all giveaway links for packageId
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all giveaway links for packageId
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

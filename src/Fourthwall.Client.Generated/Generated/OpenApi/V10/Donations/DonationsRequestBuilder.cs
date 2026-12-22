@@ -47,7 +47,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Donations
         {
         }
         /// <summary>
-        /// Returns all donations with pagination
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all donations with pagination. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.DonationV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Donations
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.DonationV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.DonationV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all donations with pagination
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all donations with pagination. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Donations
             return new global::Fourthwall.Client.Generated.OpenApi.V10.Donations.DonationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns all donations with pagination
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all donations with pagination. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DonationsRequestBuilderGetQueryParameters 
@@ -102,10 +102,9 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Donations
             [QueryParameter("page")]
             public int? Page { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Number of elements per page. The maximum page size is 100 - larger values are capped at 100.</summary>
             [QueryParameter("size")]
             public int? Size { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

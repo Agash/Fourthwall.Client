@@ -43,6 +43,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1
             {
                 "ARCHIVED" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Archived(),
                 "HIDDEN" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Hidden(),
+                "PRIVATE" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private(),
                 "PUBLIC" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Public(),
                 _ => new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.CollectionStateV1(),
             };

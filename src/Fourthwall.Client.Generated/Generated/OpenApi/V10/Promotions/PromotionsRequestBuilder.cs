@@ -49,7 +49,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
         {
         }
         /// <summary>
-        /// Returns all promotions
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all promotions. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Promotions.PromotionV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Promotions.PromotionV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Promotions.PromotionV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a promotion
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a promotion
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -87,7 +87,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse>(requestInfo, global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a promotion
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a promotion
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -108,7 +108,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse>(requestInfo, global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all promotions
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all promotions. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -127,7 +127,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             return requestInfo;
         }
         /// <summary>
-        /// Creates a promotion
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a promotion
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -408,7 +408,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             }
         }
         /// <summary>
-        /// Returns all promotions
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all promotions. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PromotionsRequestBuilderGetQueryParameters 
@@ -427,10 +427,9 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             [QueryParameter("page")]
             public int? Page { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Number of elements per page. The maximum page size is 100 - larger values are capped at 100.</summary>
             [QueryParameter("size")]
             public int? Size { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

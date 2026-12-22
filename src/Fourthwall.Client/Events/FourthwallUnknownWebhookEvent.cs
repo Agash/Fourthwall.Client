@@ -1,13 +1,10 @@
-using System.Text.Json;
+using Fourthwall.Client.Models;
 
 namespace Fourthwall.Client.Events;
 
 /// <summary>
-/// Represents a Fourthwall webhook event whose type is not explicitly recognised by this client.
-/// The raw JSON payload is preserved in <see cref="Data"/> for inspection and forward-compatibility.
+/// An event whose type this client does not know. <see cref="FourthwallWebhookEvent.RawData"/> holds its payload.
 /// </summary>
-public sealed record FourthwallUnknownWebhookEvent : FourthwallWebhookEvent
-{
-    /// <summary>Gets the raw JSON payload for debugging and forward-compatibility.</summary>
-    public required JsonElement Data { get; init; }
-}
+/// <param name="Envelope">The delivery the event arrived in.</param>
+public sealed record FourthwallUnknownWebhookEvent(FourthwallWebhookEnvelope Envelope)
+    : FourthwallWebhookEvent(Envelope);

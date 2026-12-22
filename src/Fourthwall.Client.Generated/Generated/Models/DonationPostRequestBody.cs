@@ -10,7 +10,7 @@ namespace Fourthwall.Client.Generated.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DonationPostRequestBody : IAdditionalDataHolder, IParsable
+    public partial class DONATIONPostRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -74,21 +74,21 @@ namespace Fourthwall.Client.Generated.Models
         public string WebhookId { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.DonationPostRequestBody"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.DONATIONPostRequestBody"/> and sets the default values.
         /// </summary>
-        public DonationPostRequestBody()
+        public DONATIONPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.DonationPostRequestBody"/></returns>
+        /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.DONATIONPostRequestBody"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Fourthwall.Client.Generated.Models.DonationPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Fourthwall.Client.Generated.Models.DONATIONPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Fourthwall.Client.Generated.Models.DonationPostRequestBody();
+            return new global::Fourthwall.Client.Generated.Models.DONATIONPostRequestBody();
         }
         /// <summary>
         /// The deserialization information for the current model

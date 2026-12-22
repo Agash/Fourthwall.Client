@@ -2,7 +2,10 @@
 #pragma warning disable CS0618
 using Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1;
 using Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Availability;
+using Fourthwall.Client.Generated.OpenApi.V10.Products.Item.DigitalFiles;
+using Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Images;
 using Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Inventory;
+using Fourthwall.Client.Generated.OpenApi.V10.Products.Item.State;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
@@ -24,10 +27,25 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Products.Item
         {
             get => new global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Availability.AvailabilityRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The digitalFiles property</summary>
+        public global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.DigitalFiles.DigitalFilesRequestBuilder DigitalFiles
+        {
+            get => new global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.DigitalFiles.DigitalFilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The images property</summary>
+        public global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Images.ImagesRequestBuilder Images
+        {
+            get => new global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Images.ImagesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The inventory property</summary>
         public global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Inventory.InventoryRequestBuilder Inventory
         {
             get => new global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.Inventory.InventoryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The state property</summary>
+        public global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.State.StateRequestBuilder State
+        {
+            get => new global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.State.StateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.WithProductItemRequestBuilder"/> and sets the default values.
@@ -46,7 +64,24 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Products.Item
         {
         }
         /// <summary>
-        /// Returns product by id
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Soft-archives the product — sets it to `Archived`. Terminal at this surface: once archived, the product cannot be returned to `PUBLIC`/`HIDDEN` through the open-api (restoration stays admin-only). Idempotent: re-DELETE on an already-archived product also returns 204.
+        /// </summary>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns product by id
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -64,7 +99,26 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Products.Item
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns product by id
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Soft-archives the product — sets it to `Archived`. Terminal at this surface: once archived, the product cannot be returned to `PUBLIC`/`HIDDEN` through the open-api (restoration stays admin-only). Idempotent: re-DELETE on an already-archived product also returns 204.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns product by id
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -90,6 +144,14 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Products.Item
         public global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.WithProductItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Fourthwall.Client.Generated.OpenApi.V10.Products.Item.WithProductItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithProductItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

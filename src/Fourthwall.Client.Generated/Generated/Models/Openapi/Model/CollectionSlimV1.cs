@@ -116,7 +116,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Archived"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Hidden"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Public"/>
+        /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Archived"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Hidden"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Public"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CollectionSlimV1_state : IComposedTypeWrapper, IParsable
@@ -136,6 +136,14 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #nullable restore
 #else
             public global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Hidden Hidden { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private? Private { get; set; }
+#nullable restore
+#else
+            public global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private Private { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Public"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -163,6 +171,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
                 {
                     result.Hidden = new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Hidden();
                 }
+                else if("PRIVATE".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    result.Private = new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private();
+                }
                 else if("PUBLIC".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
                 {
                     result.Public = new global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Public();
@@ -182,6 +194,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
                 else if(Hidden != null)
                 {
                     return Hidden.GetFieldDeserializers();
+                }
+                else if(Private != null)
+                {
+                    return Private.GetFieldDeserializers();
                 }
                 else if(Public != null)
                 {
@@ -203,6 +219,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
                 else if(Hidden != null)
                 {
                     writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Hidden>(null, Hidden);
+                }
+                else if(Private != null)
+                {
+                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CollectionStateV1.Private>(null, Private);
                 }
                 else if(Public != null)
                 {

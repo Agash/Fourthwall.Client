@@ -34,7 +34,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Fulfillments
         {
         }
         /// <summary>
-        /// Creates a fulfillment with a shipment tracker for provided order items. When trackers change their state, order.status will change to IN_PRODUCTION, PARTIALLY_IN_PRODUCTION, PARTIALLY_SHIPPED, SHIPPED depending on the shipping tracker info. Order updated webhooks will be triggered.
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a fulfillment with a shipment tracker for provided order items. Only items fulfilled by the creator (`FULFILLED_BY_CREATOR`) can be fulfilled with this endpoint. Items produced or shipped by Fourthwall manufacturers cannot be fulfilled by the creator, and a request that contains any such item is rejected as a whole. When trackers change their state, order.status will change to IN_PRODUCTION, PARTIALLY_IN_PRODUCTION, PARTIALLY_SHIPPED, SHIPPED depending on the shipping tracker info. Order updated webhooks will be triggered.
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.FulfillmentResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Fulfillments
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.FulfillmentResponse>(requestInfo, global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.FulfillmentResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a fulfillment with a shipment tracker for provided order items. When trackers change their state, order.status will change to IN_PRODUCTION, PARTIALLY_IN_PRODUCTION, PARTIALLY_SHIPPED, SHIPPED depending on the shipping tracker info. Order updated webhooks will be triggered.
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a fulfillment with a shipment tracker for provided order items. Only items fulfilled by the creator (`FULFILLED_BY_CREATOR`) can be fulfilled with this endpoint. Items produced or shipped by Fourthwall manufacturers cannot be fulfilled by the creator, and a request that contains any such item is rejected as a whole. When trackers change their state, order.status will change to IN_PRODUCTION, PARTIALLY_IN_PRODUCTION, PARTIALLY_SHIPPED, SHIPPED depending on the shipping tracker info. Order updated webhooks will be triggered.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

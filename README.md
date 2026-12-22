@@ -12,7 +12,7 @@ A .NET client library for the [Fourthwall Platform API](https://fourthwall.com/d
 ## Features
 
 - **Kiota-generated REST client** for the Fourthwall Platform API (shop data, webhooks, orders, memberships, etc.)
-- **Transport-neutral webhook handler** — validate and deserialize incoming Fourthwall webhook deliveries
+- **Transport-neutral webhook handler**: verifies deliveries and reads every event of the published contract into its typed record
 - **Optional HMAC-SHA256 signature verification** — enforce when you have a signing secret; skip when you don't
 - **ASP.NET Core integration** — a single `MapFourthwallWebhook()` call wires up a fully functional webhook endpoint
 - **AOT-friendly** — uses `System.Text.Json` source generation

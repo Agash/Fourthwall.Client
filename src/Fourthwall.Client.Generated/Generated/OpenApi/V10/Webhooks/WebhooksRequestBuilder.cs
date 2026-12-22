@@ -49,7 +49,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Webhooks
         {
         }
         /// <summary>
-        /// Get webhooks
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get webhooks
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.WebhookConfigurationV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Webhooks
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.WebhookConfigurationV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.WebhookConfigurationV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a webhook
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Create a webhook
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookConfigurationV1"/></returns>
         /// <param name="body">The request body</param>
@@ -87,7 +87,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Webhooks
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookConfigurationV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookConfigurationV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get webhooks
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get webhooks
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,7 +106,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Webhooks
             return requestInfo;
         }
         /// <summary>
-        /// Create a webhook
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Create a webhook
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

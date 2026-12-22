@@ -34,7 +34,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents.Item
         {
         }
         /// <summary>
-        /// Get a single webhook event by ID
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get a single webhook event by ID
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.WebhookEvents.Item
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a single webhook event by ID
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get a single webhook event by ID
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

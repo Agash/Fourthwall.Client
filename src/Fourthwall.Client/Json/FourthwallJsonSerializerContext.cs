@@ -1,14 +1,13 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 using Fourthwall.Client.Models;
 
 namespace Fourthwall.Client.Json;
 
-// Only the envelope needs STJ deserialization. All webhook data payloads (OrderV1,
-// DonationV1, GiftPurchaseV1, MembershipSupporterV1, OrderUpdatedV1) are deserialized
-// through Kiota's own JsonParseNodeFactory via KiotaJsonSerializer, which reuses the
-// same generated IParsable types returned by the REST API client.
+// Only the envelope is read here; the payloads are generated models, which Kiota's parser reads from its data element.
+// A repeated key fails: another reader of the same signed body could take the other value.
 [JsonSerializable(typeof(FourthwallWebhookEnvelope))]
 [JsonSourceGenerationOptions(
+    AllowDuplicateProperties = false,
     PropertyNamingPolicy = JsonKnownNamingPolicy.Unspecified,
     DefaultIgnoreCondition = JsonIgnoreCondition.Never,
     WriteIndented = false

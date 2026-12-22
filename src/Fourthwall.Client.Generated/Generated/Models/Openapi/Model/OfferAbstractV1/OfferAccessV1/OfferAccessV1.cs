@@ -42,6 +42,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
             {
                 "ARCHIVED" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Archived(),
                 "HIDDEN" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Hidden(),
+                "PRIVATE" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Private(),
                 "PUBLIC" => new global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Public(),
                 _ => new global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.OfferAccessV1(),
             };

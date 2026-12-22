@@ -41,7 +41,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.GiveawayLinks
         {
         }
         /// <summary>
-        /// Creates a new package with specified number of giveaway links
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a new package with specified number of giveaway links
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayLinksV1.GiveawayLinksV1"/></returns>
         /// <param name="body">The request body</param>
@@ -61,7 +61,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.GiveawayLinks
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayLinksV1.GiveawayLinksV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayLinksV1.GiveawayLinksV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new package with specified number of giveaway links
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a new package with specified number of giveaway links
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

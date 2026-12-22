@@ -23,14 +23,16 @@
     Kiota code-generation settings.
 
     Normal build   : generation runs automatically when Generated/ is empty (e.g. fresh clone).
-    Refresh spec   : dotnet build -p:DownloadSpec=true  — downloads the latest spec then regenerates.
+    Refresh spec   : dotnet build -f net11.0 -p:DownloadSpec=true  — downloads the published contract, corrects its defects
+                     (scripts/patch-openapi.cs) and regenerates.
     Skip entirely  : dotnet build -p:SkipKiotaGeneration=true  — skip auto-generation (CI with pre-generated output).
   -->
   <PropertyGroup>
-    <KiotaSpecUrl>https://docs.fourthwall.com/open-api-docs/open-api.yaml</KiotaSpecUrl>
-    <KiotaSpecFile>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), '..', '..', 'specs', 'fourthwall-platform-open-api.yaml'))</KiotaSpecFile>
-    <KiotaSpecsDir>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), '..', '..', 'specs'))</KiotaSpecsDir>
+    <KiotaSpecUrl>https://docs.fourthwall.com/openapi/platform.json</KiotaSpecUrl>
+    <KiotaSpecFile>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), '..', '..', 'specs', 'fourthwall-platform.json'))</KiotaSpecFile>
+    <KiotaPatchScript>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), '..', '..', 'scripts', 'patch-openapi.cs'))</KiotaPatchScript>
     <KiotaOutputDir>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), 'Generated'))</KiotaOutputDir>
+    <KiotaDownloadDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(BaseIntermediateOutputPath)))</KiotaDownloadDir>
     <DownloadSpec>false</DownloadSpec>
     <SkipKiotaGeneration>false</SkipKiotaGeneration>
   </PropertyGroup>
@@ -49,16 +51,17 @@
     <PackageReference Include="DotNet.ReproducibleBuilds" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Downloads the latest spec. Only runs when DownloadSpec=true. -->
+  <!-- Downloads and corrects the latest contract. Only runs when DownloadSpec=true. -->
   <Target Name="DownloadFourthwallSpec"
           BeforeTargets="RegenerateKiotaClient"
           Condition="'$(DownloadSpec)' == 'true' and '$(SkipKiotaGeneration)' != 'true'">
     <Message Importance="high" Text="[Fourthwall.Client.Generated] Downloading OpenAPI spec from $(KiotaSpecUrl)..." />
     <DownloadFile
       SourceUrl="$(KiotaSpecUrl)"
-      DestinationFolder="$(KiotaSpecsDir)"
-      DestinationFileName="fourthwall-platform-open-api.yaml"
+      DestinationFolder="$(KiotaDownloadDir)"
+      DestinationFileName="fourthwall-platform.published.json"
       SkipUnchangedFiles="false" />
+    <Exec Command="dotnet run --file &quot;$(KiotaPatchScript)&quot; -- &quot;$(KiotaDownloadDir)fourthwall-platform.published.json&quot; &quot;$(KiotaSpecFile)&quot;" />
     <Message Importance="high" Text="[Fourthwall.Client.Generated] Spec written to $(KiotaSpecFile)." />
   </Target>
 

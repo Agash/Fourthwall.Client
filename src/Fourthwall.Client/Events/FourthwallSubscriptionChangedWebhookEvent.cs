@@ -1,14 +1,12 @@
 using Fourthwall.Client.Generated.Models.Openapi.Model.MembershipSupporterV1;
+using Fourthwall.Client.Models;
 
 namespace Fourthwall.Client.Events;
 
-/// <summary>
-/// Represents a Fourthwall subscription-changed webhook event.
-/// Fired when a membership subscription tier changes.
-/// Data contains a <c>MembershipSupporterV1</c> payload.
-/// </summary>
-public sealed record FourthwallSubscriptionChangedWebhookEvent : FourthwallWebhookEvent
-{
-    /// <summary>Gets the typed membership supporter payload.</summary>
-    public required MembershipSupporterV1 Data { get; init; }
-}
+/// <summary>Sent when a supporter's membership changed tier or billing interval.</summary>
+/// <param name="Envelope">The delivery the event arrived in.</param>
+/// <param name="Data">The event's payload.</param>
+public sealed record FourthwallSubscriptionChangedWebhookEvent(
+    FourthwallWebhookEnvelope Envelope,
+    MembershipSupporterV1 Data
+) : FourthwallWebhookEvent(Envelope);

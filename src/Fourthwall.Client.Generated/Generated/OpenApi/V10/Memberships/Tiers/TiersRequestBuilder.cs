@@ -34,7 +34,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Tiers
         {
         }
         /// <summary>
-        /// Lists all tiers for the current shop
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Lists all tiers for the current shop
         /// </summary>
         /// <returns>A List&lt;global::Fourthwall.Client.Generated.Models.Openapi.Model.MembershipTierV1&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Tiers
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Lists all tiers for the current shop
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Lists all tiers for the current shop
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

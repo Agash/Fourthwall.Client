@@ -1,6 +1,6 @@
 {
-  "descriptionHash": "54C59B206CC8765594ED8720C660505E44493F635C126CD0BC3281E1DDA76083715E62055CC7CD56FFAB3D38097557BCEE117D3E95D0616C080EF587FCCCE382",
-  "descriptionLocation": "../../../specs/fourthwall-platform-open-api.yaml",
+  "descriptionHash": "D3E385D2498E6E82063DA6D884E82B26DC148D9AC7EF077E7AC84DACF66741A1F586BAFA62F63F87F4B4EF740BBA95FA1F7662A53DD55E8DC72A184C395B6E54",
+  "descriptionLocation": "../../../specs/fourthwall-platform.json",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.40.0",
   "clientClassName": "FourthwallApiClient",

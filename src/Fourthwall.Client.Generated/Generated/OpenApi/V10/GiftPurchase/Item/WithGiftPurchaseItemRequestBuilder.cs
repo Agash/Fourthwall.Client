@@ -34,7 +34,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.GiftPurchase.Item
         {
         }
         /// <summary>
-        /// Returns gift purchase details by id
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns gift purchase details by id
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.GiftPurchaseV1.GiftPurchaseV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.GiftPurchase.Item
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.GiftPurchaseV1.GiftPurchaseV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.GiftPurchaseV1.GiftPurchaseV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns gift purchase details by id
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns gift purchase details by id
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -92,6 +92,14 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         #pragma warning disable CS1591
         MEMBERSHIP_TAG_CREATED,
         #pragma warning restore CS1591
+        [EnumMember(Value = "MEMBERSHIP_TAG_UPDATED")]
+        #pragma warning disable CS1591
+        MEMBERSHIP_TAG_UPDATED,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "MEMBERSHIP_TAG_DELETED")]
+        #pragma warning disable CS1591
+        MEMBERSHIP_TAG_DELETED,
+        #pragma warning restore CS1591
         [EnumMember(Value = "MEMBERSHIP_TIER_UPSERTED")]
         #pragma warning disable CS1591
         MEMBERSHIP_TIER_UPSERTED,

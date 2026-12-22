@@ -21,12 +21,25 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members
         /// <summary>Gets an item from the Fourthwall.Client.Generated.openApi.v10.memberships.members.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder"/></returns>
-        public global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder this[string position]
+        public global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder this[long position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("id", position);
+                return new global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fourthwall.Client.Generated.openApi.v10.memberships.members.item collection</summary>
+        /// <param name="position">Unique identifier of the item</param>
+        /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("id", position);
                 return new global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.Item.MembersItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -47,7 +60,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members
         {
         }
         /// <summary>
-        /// Lists all members for the current shop
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Lists all members for the current shop. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.MembershipSupporterV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +78,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.MembershipSupporterV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.MembershipSupporterV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all members for the current shop
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Lists all members for the current shop. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +106,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members
             return new global::Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members.MembersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists all members for the current shop
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Lists all members for the current shop. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MembersRequestBuilderGetQueryParameters 
@@ -102,10 +115,9 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Memberships.Members
             [QueryParameter("page")]
             public int? Page { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Number of elements per page. The maximum page size is 100 - larger values are capped at 100.</summary>
             [QueryParameter("size")]
             public int? Size { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

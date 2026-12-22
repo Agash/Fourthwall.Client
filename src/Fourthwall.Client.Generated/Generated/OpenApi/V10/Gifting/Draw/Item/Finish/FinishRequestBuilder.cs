@@ -35,7 +35,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Gifting.Draw.Item.Finish
         {
         }
         /// <summary>
-        /// Finish draw and select winners
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Finish draw and select winners
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.GiftDraftV1.GiftDraftV1"/></returns>
         /// <param name="body">The request body</param>
@@ -55,7 +55,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Gifting.Draw.Item.Finish
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.GiftDraftV1.GiftDraftV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.GiftDraftV1.GiftDraftV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Finish draw and select winners
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Finish draw and select winners
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

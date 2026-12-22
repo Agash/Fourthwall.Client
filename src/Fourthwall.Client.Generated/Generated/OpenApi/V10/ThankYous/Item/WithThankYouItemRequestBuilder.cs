@@ -34,7 +34,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.ThankYous.Item
         {
         }
         /// <summary>
-        /// Get Thank You details
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get Thank You details
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ThankYouV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.ThankYous.Item
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.ThankYouV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.ThankYouV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Thank You details
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Get Thank You details
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

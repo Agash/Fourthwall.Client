@@ -23,4 +23,10 @@
     <ProjectReference Include="..\..\src\Fourthwall.Client\Fourthwall.Client.csproj" />
     <ProjectReference Include="..\..\src\Fourthwall.Client.AspNetCore\Fourthwall.Client.AspNetCore.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content
+      Include="../../specs/fourthwall-platform.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+  </ItemGroup>
 </Project>

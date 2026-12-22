@@ -58,6 +58,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1
 #else
         public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CartItem> Items { get; set; }
 #endif
+        /// <summary>The marketingConsent property</summary>
+        public bool? MarketingConsent { get; set; }
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -106,6 +108,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1
                 { "checkout", n => { Checkout = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CheckoutContext>(global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CheckoutContext.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CartItem>(global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CartItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "marketingConsent", n => { MarketingConsent = n.GetBoolValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1_metadata>(global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1_metadata.CreateFromDiscriminatorValue); } },
                 { "shopId", n => { ShopId = n.GetStringValue(); } },
             };
@@ -124,6 +127,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CheckoutContext>("checkout", Checkout);
             writer.WriteStringValue("email", Email);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CartItem>("items", Items);
+            writer.WriteBoolValue("marketingConsent", MarketingConsent);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1_metadata>("metadata", Metadata);
             writer.WriteStringValue("shopId", ShopId);
             writer.WriteAdditionalData(AdditionalData);

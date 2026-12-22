@@ -35,7 +35,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Streaming.End
         {
         }
         /// <summary>
-        /// Sets streaming status to ended for specified services
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Sets streaming status to ended for specified services
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.StreamingStatusV1.StreamingStatusV1"/></returns>
         /// <param name="body">The request body</param>
@@ -55,7 +55,7 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Streaming.End
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.StreamingStatusV1.StreamingStatusV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.StreamingStatusV1.StreamingStatusV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets streaming status to ended for specified services
+        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Sets streaming status to ended for specified services
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
