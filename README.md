@@ -1,197 +1,82 @@
 # Fourthwall.Client
 
-A .NET client library for the [Fourthwall Platform API](https://fourthwall.com/developers) and webhook processing.
+[![NuGet](https://img.shields.io/nuget/v/Fourthwall.Client.svg?include_prereleases)](https://www.nuget.org/packages/Fourthwall.Client/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
 
-| Package | NuGet |
-|---|---|
-| `Fourthwall.Client` | [![NuGet](https://img.shields.io/nuget/v/Fourthwall.Client)](https://www.nuget.org/packages/Fourthwall.Client) |
-| `Fourthwall.Client.AspNetCore` | [![NuGet](https://img.shields.io/nuget/v/Fourthwall.Client.AspNetCore)](https://www.nuget.org/packages/Fourthwall.Client.AspNetCore) |
-| `Fourthwall.Client.DependencyInjection` | [![NuGet](https://img.shields.io/nuget/v/Fourthwall.Client.DependencyInjection)](https://www.nuget.org/packages/Fourthwall.Client.DependencyInjection) |
-| `Fourthwall.Client.Generated` | [![NuGet](https://img.shields.io/nuget/v/Fourthwall.Client.Generated)](https://www.nuget.org/packages/Fourthwall.Client.Generated) |
+[Fourthwall](https://docs.fourthwall.com/)'s APIs and webhooks for .NET.
 
-## Features
+| Package | Holds |
+| --- | --- |
+| `Fourthwall.Client` | Sign-in, the client factory, the webhook handler and its events. |
+| `Fourthwall.Client.Generated` | The clients of the Platform, Membership and Storefront APIs, generated from Fourthwall's contracts. |
+| `Fourthwall.Client.AspNetCore` | `MapFourthwallWebhook` for ASP.NET Core. |
+| `Fourthwall.Client.DependencyInjection` | `AddFourthwallClient` for the service collection. |
 
-- **Kiota-generated REST client** for the Fourthwall Platform API (shop data, webhooks, orders, memberships, etc.)
-- **Transport-neutral webhook handler**: verifies deliveries and reads every event of the published contract into its typed record
-- **Optional HMAC-SHA256 signature verification** — enforce when you have a signing secret; skip when you don't
-- **ASP.NET Core integration** — a single `MapFourthwallWebhook()` call wires up a fully functional webhook endpoint
-- **AOT-friendly** — uses `System.Text.Json` source generation
+All run on .NET 11 and .NET 10 and are ready for Native AOT.
 
-## Quick Start
+## Call the APIs
 
-### 1. Register services
+`AddFourthwallClient` registers `IFourthwallClientFactory`:
 
 ```csharp
 builder.Services.AddFourthwallClient();
+
+FourthwallCredentials credentials = FourthwallCredentials.ForShop("api-user", "api-password");
+FourthwallApiClient platform = factory.CreatePlatformClient(credentials);
+FourthwallMembershipClient membership = factory.CreateMembershipClient(credentials);
+FourthwallStorefrontClient storefront = factory.CreateStorefrontClient("storefront-token");
+
+var webhooks = await platform.OpenApi.V10.Webhooks.GetAsync();
 ```
 
-### 2. Map a webhook endpoint
+- `ForShop` takes the API user of one shop, from its dashboard under Settings, For developers.
+- `ForToken` takes an access token, or a function that returns the current one.
+
+An app that other shops install signs in with `FourthwallOAuthClient`: send the user to `BuildAuthorizationUrl(state)`,
+pass the returned code to `ExchangeCodeAsync`, and call `RefreshAsync` before `ExpiresAt`. A refresh returns a new refresh
+token; store it.
+
+All requests go through the `IHttpClientFactory` client named `FourthwallClientFactory.HttpClientName`, where you can add a
+proxy or handlers. Fourthwall allows 100 requests in 10 seconds per shop.
+
+## Receive webhooks
 
 ```csharp
-app.MapFourthwallWebhook(
-    "/webhooks/fourthwall",
-    resolveWebhookOptionsAsync: (_, _) => Task.FromResult(new FourthwallWebhookOptions
-    {
-        // Leave SigningSecret null to skip signature verification.
-        // Provide it to enforce HMAC-SHA256 validation.
-        SigningSecret = configuration["Fourthwall:SigningSecret"],
-        SignatureMode = FourthwallWebhookSignatureMode.ShopWebhook,
-    }),
-    onEventAsync: async (evt, httpContext, ct) =>
-    {
-        switch (evt)
-        {
-            case FourthwallOrderPlacedWebhookEvent order:
-                Console.WriteLine($"New order: {order.Id}");
-                break;
-
-            case FourthwallDonationWebhookEvent donation:
-                Console.WriteLine($"Donation: {donation.Id}");
-                break;
-
-            case FourthwallSubscriptionPurchasedWebhookEvent sub:
-                Console.WriteLine($"New subscriber: {sub.Id}");
-                break;
-        }
-
-        await Task.CompletedTask;
-    });
-```
-
-### 3. Call the REST API
-
-```csharp
-// Resolve the factory from DI or create it directly.
-IFourthwallClientFactory factory = serviceProvider.GetRequiredService<IFourthwallClientFactory>();
-
-FourthwallApiClient client = factory.CreateWithBasicAuth(new FourthwallBasicAuthOptions
+FourthwallWebhookOptions options = new() { SigningSecret = builder.Configuration["Fourthwall:SigningSecret"] };
+app.MapFourthwallWebhook("/webhooks/fourthwall", options, (received, context, ct) =>
 {
-    Username = "your-shop-username",
-    Password = "your-shop-password",
+    if (received is FourthwallDonationWebhookEvent donation)
+    {
+        Console.WriteLine($"{donation.Data.Username}: {donation.Data.Message}");
+    }
+
+    return Task.CompletedTask;
 });
-
-// Register a webhook via the API.
-WebhookConfigurationV1? webhook = await client.OpenApi.V10.Webhooks.PostAsync(
-    new WebhookConfigurationCreateRequest
-    {
-        Url = "https://your-public-url/webhooks/fourthwall",
-        AllowedTypes =
-        [
-            WebhookConfigurationCreateRequest_allowedTypes.ORDER_PLACED,
-            WebhookConfigurationCreateRequest_allowedTypes.DONATION,
-            WebhookConfigurationCreateRequest_allowedTypes.SUBSCRIPTION_PURCHASED,
-        ],
-    });
 ```
 
-## Packages
+- Every event type Fourthwall documents has its own record; the names are in `FourthwallWebhookEventType`. A type the
+  library does not know arrives as `FourthwallUnknownWebhookEvent` with its data.
+- A webhook of a shop is signed differently from one of a platform app: set `SignatureMode` to `PlatformAppWebhook` for an
+  app.
+- `SigningSecret = null` skips the check, and `IsAuthenticated` is then false on every result.
 
-| Package | Purpose |
-|---|---|
-| `Fourthwall.Client` | Core webhook handler + signature verifier + client factory |
-| `Fourthwall.Client.Generated` | Kiota-generated REST client (`FourthwallApiClient`) |
-| `Fourthwall.Client.AspNetCore` | `MapFourthwallWebhook()` endpoint extension |
-| `Fourthwall.Client.DependencyInjection` | `AddFourthwallClient()` service registration |
+What Fourthwall does with your answer:
 
-## Signature Verification
+- It waits 5 seconds, so queue long work.
+- A timeout is retried three times. Other 4xx and 5xx answers are not retried, and `410 Gone` deletes the webhook.
+- The API lists events for 30 days, which recovers missed ones.
 
-Fourthwall signs webhook deliveries with HMAC-SHA256. Whether to verify is controlled by `FourthwallWebhookOptions.SigningSecret`:
+Outside ASP.NET Core, read the request into a `WebhookRequest` and call `FourthwallWebhookHandler.HandleAsync`.
 
-| `SigningSecret` | Behavior |
-|---|---|
-| `null` or `""` | Verification is **skipped**. All payloads are accepted and deserialized. |
-| Non-empty string | **Enforced**. The request must carry a valid HMAC-SHA256 signature in the header for the selected `SignatureMode`. Requests with a missing or invalid signature are rejected with HTTP 401. |
+## Development
 
-```csharp
-// Skip verification — useful with Dev Tunnels / private endpoints.
-new FourthwallWebhookOptions()
-
-// Enforce shop webhook signatures.
-new FourthwallWebhookOptions
-{
-    SigningSecret = "your-hmac-secret",
-    SignatureMode = FourthwallWebhookSignatureMode.ShopWebhook,
-}
-
-// Enforce platform app webhook signatures.
-new FourthwallWebhookOptions
-{
-    SigningSecret = "your-platform-app-secret",
-    SignatureMode = FourthwallWebhookSignatureMode.PlatformAppWebhook,
-}
+```bash
+dotnet test --solution Fourthwall.Client.slnx
+scripts/regenerate-clients.sh
 ```
 
-### Signature headers
+`regenerate-clients.sh` downloads Fourthwall's contracts, corrects them with `scripts/patch-openapi.cs` (unions, free-form
+maps and dates the generator cannot read as published) and generates the clients. `--offline` uses the contracts in
+`specs/`.
 
-| `SignatureMode` | Header |
-|---|---|
-| `ShopWebhook` (default) | `X-Fourthwall-Hmac-SHA256` |
-| `PlatformAppWebhook` | `X-Fourthwall-Hmac-Apps-SHA256` |
-
-## Webhook Events
-
-| Type | Class |
-|---|---|
-| `ORDER_PLACED` | `FourthwallOrderPlacedWebhookEvent` |
-| `DONATION` | `FourthwallDonationWebhookEvent` |
-| `SUBSCRIPTION_PURCHASED` | `FourthwallSubscriptionPurchasedWebhookEvent` |
-| `SUBSCRIPTION_EXPIRED` | `FourthwallSubscriptionExpiredWebhookEvent` |
-| `SUBSCRIPTION_CHANGED` | `FourthwallSubscriptionChangedWebhookEvent` |
-| `GIFT_PURCHASE` | `FourthwallGiftPurchaseWebhookEvent` |
-| Any other type | `FourthwallUnknownWebhookEvent` |
-
-All events inherit from `FourthwallWebhookEvent` which carries `Id`, `WebhookId`, `ShopId`, `Type`, `ApiVersion`, `CreatedAt`, and `TestMode`.
-
-## Transport-neutral usage
-
-`FourthwallWebhookHandler` works with any host — ASP.NET Core, Azure Functions, AWS Lambda, console apps, etc.:
-
-```csharp
-FourthwallWebhookHandler handler = new(new FourthwallWebhookSignatureVerifier());
-
-WebhookHandleResult<FourthwallWebhookEvent> result = await handler.HandleAsync(
-    new WebhookRequest
-    {
-        Method  = request.Method,
-        Path    = request.Path,
-        ContentType = request.ContentType,
-        Headers = ..., // Dictionary<string, string[]>
-        Body    = requestBodyBytes,
-    },
-    new FourthwallWebhookOptions
-    {
-        SigningSecret = "optional-secret",
-    });
-
-if (result.IsAuthenticated && result.Event is FourthwallOrderPlacedWebhookEvent order)
-{
-    // handle order
-}
-```
-
-## Sample
-
-The `samples/Fourthwall.Client.Sample` project is a fully automated interactive console that:
-
-1. Prompts for Fourthwall API credentials (optional — for auto-registration)
-2. Prompts for webhook path, port, and signing secret (all optional)
-3. Starts an ASP.NET Core webhook receiver
-4. Opens an Azure Dev Tunnels public HTTPS endpoint
-5. Automatically registers (and deregisters on exit) the webhook via the Fourthwall API
-6. Prints incoming events to the console in real time
-
-Run it with:
-
-```
-cd samples/Fourthwall.Client.Sample
-dotnet run
-```
-
-## Requirements
-
-- .NET 11 or .NET 10
-- Fourthwall shop credentials (for REST API calls) — optional if you only need webhook receiving
-
-## License
-
-MIT
+[The sample](samples/Fourthwall.Client.Sample) prints every webhook.
