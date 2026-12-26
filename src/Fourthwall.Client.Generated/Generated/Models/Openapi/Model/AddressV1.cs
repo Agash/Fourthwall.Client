@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AddressV1 : IAdditionalDataHolder, IParsable
+    public partial class AddressV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The address1 property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +69,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public string Zip { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.AddressV1"/> and sets the default values.
-        /// </summary>
-        public AddressV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.AddressV1"/></returns>
@@ -118,7 +109,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("state", State);
             writer.WriteStringValue("zip", Zip);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

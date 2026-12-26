@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models
     /// Create a shop-bound customization (design sketch) for a product template. When `regions` are supplied, the sync design pipeline runs immediately and the response carries the rendered preview images; with no regions, only the sketch is created and the response carries `pipelineId: null` and an empty `images` list. To iterate, re-POST with adjusted selections — there is no update-in-place.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class CreateCustomizationRequestV1 : IAdditionalDataHolder, IParsable
+    public partial class CreateCustomizationRequestV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Colors to render. Defaults to all available product colors.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,13 +45,6 @@ namespace Fourthwall.Client.Generated.Models
 #else
         public List<string> Sizes { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.CreateCustomizationRequestV1"/> and sets the default values.
-        /// </summary>
-        public CreateCustomizationRequestV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -89,7 +80,6 @@ namespace Fourthwall.Client.Generated.Models
             writer.WriteStringValue("productTemplateId", ProductTemplateId);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.ProductDesignRegionV1>("regions", Regions);
             writer.WriteCollectionOfPrimitiveValues<string>("sizes", Sizes);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -84,10 +84,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -221,10 +221,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -326,10 +326,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -408,10 +408,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -490,10 +490,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -562,10 +562,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -676,10 +676,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -821,10 +821,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -967,10 +967,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1114,10 +1114,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1235,10 +1235,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1359,10 +1359,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1500,10 +1500,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1567,10 +1567,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1622,10 +1622,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1777,10 +1777,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1833,10 +1833,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1877,10 +1877,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -1994,10 +1994,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2098,10 +2098,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2240,10 +2240,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2375,10 +2375,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2506,10 +2506,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2578,10 +2578,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2682,10 +2682,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -2873,10 +2873,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3029,10 +3029,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3133,10 +3133,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3281,10 +3281,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3402,10 +3402,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3670,10 +3670,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3820,10 +3820,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -3939,10 +3939,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -4214,10 +4214,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -4487,10 +4487,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -4627,10 +4627,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -4684,9 +4684,7 @@
             "description": "OK",
             "content": {
               "application/json": {
-                "schema": {
-                  "type": "object"
-                }
+                "schema": {}
               }
             }
           },
@@ -4806,10 +4804,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -4883,17 +4881,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/com.fourthwall.openapi.model.OpenApiPageResponseCom.fourthwall.openapi.model.media.MediaImageV1"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/com.fourthwall.openapi.model.media.MediaImageV1"
-                      }
-                    }
-                  ]
+                  "$ref": "#/components/schemas/com.fourthwall.openapi.model.OpenApiPageResponseCom.fourthwall.openapi.model.media.MediaImageV1"
                 }
               }
             }
@@ -4918,10 +4906,10 @@
         "deprecated": true,
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -5025,10 +5013,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -5195,10 +5183,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -5309,10 +5297,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -5375,10 +5363,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -5504,10 +5492,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -5657,10 +5645,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -6080,10 +6068,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -6238,10 +6226,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -6407,10 +6395,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -6486,10 +6474,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -6837,10 +6825,10 @@
         "deprecated": true,
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -7181,10 +7169,10 @@
         "deprecated": true,
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -7439,10 +7427,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -7559,10 +7547,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -7677,10 +7665,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -7980,10 +7968,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8112,10 +8100,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8210,10 +8198,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8314,10 +8302,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8454,10 +8442,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8526,10 +8514,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8613,10 +8601,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [],
@@ -8698,10 +8686,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8767,10 +8755,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8834,10 +8822,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -8992,10 +8980,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -9098,10 +9086,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -9224,10 +9212,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -9323,10 +9311,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -9755,10 +9743,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -9956,10 +9944,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10087,10 +10075,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10224,10 +10212,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10299,10 +10287,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10396,10 +10384,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10495,10 +10483,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10664,10 +10652,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10762,10 +10750,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -10878,10 +10866,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11114,10 +11102,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11214,10 +11202,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11306,10 +11294,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11404,10 +11392,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11473,10 +11461,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11594,10 +11582,10 @@
         "deprecated": true,
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -11687,10 +11675,10 @@
         },
         "security": [
           {
-            "bearerAuth": []
+            "basicAuth": []
           },
           {
-            "basicAuth": []
+            "bearerAuth": []
           }
         ],
         "x-fourthwall-scopes": [
@@ -12093,14 +12081,22 @@
             "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.model.requests.promotions.OpenApiPromotionRequirements.Shop"
           },
           "appliesTo": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.model.requests.promotions.OpenApiUpdatePromotionAppliesTo.EntireOrder"
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
               },
-              {
-                "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.model.requests.promotions.OpenApiUpdatePromotionAppliesTo.SelectedProducts"
+              "productIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "oncePerOrder": {
+                "type": "boolean"
               }
-            ]
+            }
           },
           "status": {
             "type": "string",
@@ -16873,12 +16869,7 @@
             "type": "string",
             "example": "customer@example.com"
           },
-          "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
+          "metadata": {},
           "taxOverride": {
             "type": "string",
             "description": "Admin-only tax treatment override. COLLECT forces tax collection; SKIP forces no tax. Omit to use the default merchant-of-record rules. Honored only for internal Fourthwall admins; any other caller that sets it is rejected.",
@@ -17789,10 +17780,6 @@
             }
           },
           "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            },
             "description": "Custom metadata key-value pairs. Max 10 keys, keys must be alphanumeric with underscores, max 256 chars per key, max 512 bytes per value, max 2KB total.",
             "example": {
               "asset_id": "abc123",
@@ -17842,10 +17829,6 @@
             }
           },
           "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            },
             "description": "Custom metadata key-value pairs.",
             "example": {
               "asset_id": "abc123",
@@ -18425,10 +18408,7 @@
           },
           "rows": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {}
-            }
+            "items": {}
           },
           "summary": {}
         },
@@ -19487,10 +19467,6 @@
             "$ref": "#/components/schemas/com.fourthwall.openapi.model.OrderV1.TrackingParams"
           },
           "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            },
             "description": "Custom metadata passed during cart creation. Null for orders without metadata."
           },
           "createdAt": {
@@ -20999,12 +20975,7 @@
           "cartOrigin": {
             "type": "string"
           },
-          "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
+          "metadata": {},
           "cartCreatedAt": {
             "type": "string",
             "format": "date-time"
@@ -21114,7 +21085,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.OrderV1"
@@ -21189,7 +21161,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.OrderUpdatedV1"
@@ -21264,7 +21237,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.GiftPurchaseV1"
@@ -21339,7 +21313,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.OfferAbstractV1.OfferFullV1"
@@ -21414,7 +21389,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.OfferUpdatedV1"
@@ -21489,7 +21465,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.DonationV1"
@@ -21564,7 +21541,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.MembershipSupporterV1"
@@ -21639,7 +21617,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.MembershipSupporterV1"
@@ -21714,7 +21693,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.MembershipSupporterV1"
@@ -21789,7 +21769,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.NewsletterSubscribedV1"
@@ -21864,7 +21845,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.ThankYouV1"
@@ -21939,7 +21921,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.GiftDraftV1"
@@ -22014,7 +21997,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.GiftDraftV1"
@@ -22089,7 +22073,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.promotions.PromotionV1"
@@ -22164,7 +22149,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.promotions.PromotionV1"
@@ -22239,7 +22225,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.promotions.PromotionV1"
@@ -22314,7 +22301,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.PlatformAppDisconnectedV1"
@@ -22389,7 +22377,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.CollectionV1"
@@ -22464,7 +22453,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.CartAbandonedV1"
@@ -22539,7 +22529,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.CartAbandonedV1"
@@ -22614,7 +22605,8 @@
                   },
                   "testMode": {
                     "description": "Whether this event was sent in test mode",
-                    "example": false
+                    "example": false,
+                    "type": "boolean"
                   },
                   "data": {
                     "$ref": "#/components/schemas/com.fourthwall.openapi.model.CartAbandonedV1"

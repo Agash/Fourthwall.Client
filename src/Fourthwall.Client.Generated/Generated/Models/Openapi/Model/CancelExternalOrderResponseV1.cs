@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Result of an external order cancellation request
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class CancelExternalOrderResponseV1 : IAdditionalDataHolder, IParsable
+    public partial class CancelExternalOrderResponseV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Fulfillments that were successfully cancelled</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,13 +56,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public string Status { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CancelExternalOrderResponseV1"/> and sets the default values.
-        /// </summary>
-        public CancelExternalOrderResponseV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CancelExternalOrderResponseV1"/></returns>
@@ -103,7 +94,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteGuidValue("fourthwallOrderId", FourthwallOrderId);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.SkippedFulfillmentInfoV1>("skippedFulfillments", SkippedFulfillments);
             writer.WriteStringValue("status", Status);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

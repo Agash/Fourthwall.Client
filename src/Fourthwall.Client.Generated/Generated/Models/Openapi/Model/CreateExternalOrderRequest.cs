@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class CreateExternalOrderRequest : IAdditionalDataHolder, IParsable
+    public partial class CreateExternalOrderRequest : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The billingAddress property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,10 +55,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         /// <summary>The metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_metadata? Metadata { get; set; }
+        public UntypedNode? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_metadata Metadata { get; set; }
+        public UntypedNode Metadata { get; set; }
 #endif
         /// <summary>The shippingAddress property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -80,13 +78,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public string TaxOverrideReason { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest"/> and sets the default values.
-        /// </summary>
-        public CreateExternalOrderRequest()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -110,7 +101,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
                 { "externalOrderId", n => { ExternalOrderId = n.GetStringValue(); } },
                 { "externalSource", n => { ExternalSource = n.GetStringValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderItemWithIdRequest>(global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderItemWithIdRequest.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_metadata>(global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "shippingAddress", n => { ShippingAddress = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderAddressRequest>(global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderAddressRequest.CreateFromDiscriminatorValue); } },
                 { "taxOverride", n => { TaxOverride = n.GetEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_taxOverride>(); } },
                 { "taxOverrideReason", n => { TaxOverrideReason = n.GetStringValue(); } },
@@ -128,11 +119,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteStringValue("externalOrderId", ExternalOrderId);
             writer.WriteStringValue("externalSource", ExternalSource);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderItemWithIdRequest>("items", Items);
-            writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderAddressRequest>("shippingAddress", ShippingAddress);
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CreateExternalOrderRequest_taxOverride>("taxOverride", TaxOverride);
             writer.WriteStringValue("taxOverrideReason", TaxOverrideReason);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

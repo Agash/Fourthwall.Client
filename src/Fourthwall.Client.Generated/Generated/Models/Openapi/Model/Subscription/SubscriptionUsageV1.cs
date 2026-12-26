@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class SubscriptionUsageV1 : IAdditionalDataHolder, IParsable
+    public partial class SubscriptionUsageV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The digitalProductsStorageBytes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,13 +44,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
 #else
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.LimitWithUsageV1 Offers { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.SubscriptionUsageV1"/> and sets the default values.
-        /// </summary>
-        public SubscriptionUsageV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -88,7 +79,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.LimitWithUsageV1>("domains", Domains);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.LimitWithUsageV1>("members", Members);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.LimitWithUsageV1>("offers", Offers);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

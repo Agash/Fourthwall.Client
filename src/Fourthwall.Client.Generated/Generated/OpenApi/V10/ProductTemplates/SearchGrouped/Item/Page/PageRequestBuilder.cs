@@ -27,19 +27,6 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.ProductTemplates.SearchGrouped
                 return new global::Fourthwall.Client.Generated.OpenApi.V10.ProductTemplates.SearchGrouped.Item.Page.Item.WithPageItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
-        /// <summary>Gets an item from the Fourthwall.Client.Generated.openApi.v10.productTemplates.searchGrouped.item.page.item collection</summary>
-        /// <param name="position">Page number (1-indexed)</param>
-        /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.ProductTemplates.SearchGrouped.Item.Page.Item.WithPageItemRequestBuilder"/></returns>
-        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
-        public global::Fourthwall.Client.Generated.OpenApi.V10.ProductTemplates.SearchGrouped.Item.Page.Item.WithPageItemRequestBuilder this[string position]
-        {
-            get
-            {
-                var urlTplParams = new Dictionary<string, object>(PathParameters);
-                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("page", position);
-                return new global::Fourthwall.Client.Generated.OpenApi.V10.ProductTemplates.SearchGrouped.Item.Page.Item.WithPageItemRequestBuilder(urlTplParams, RequestAdapter);
-            }
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.ProductTemplates.SearchGrouped.Item.Page.PageRequestBuilder"/> and sets the default values.
         /// </summary>

@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Attributes : IAdditionalDataHolder, IParsable
+    public partial class Attributes : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The color property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,13 +36,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
 #else
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.Attributes.Size Size { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.Attributes.Attributes"/> and sets the default values.
-        /// </summary>
-        public Attributes()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -78,7 +69,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.Attributes.Color>("color", Color);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.Attributes.Size>("size", Size);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

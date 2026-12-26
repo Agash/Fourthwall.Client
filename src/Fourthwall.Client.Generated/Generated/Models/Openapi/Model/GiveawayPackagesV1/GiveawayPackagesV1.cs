@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayPackagesV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class GiveawayPackagesV1 : IAdditionalDataHolder, IParsable
+    public partial class GiveawayPackagesV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The packages property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,13 +20,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayPackagesV1
 #else
         public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayPackagesV1.GiveawayPackage> Packages { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayPackagesV1.GiveawayPackagesV1"/> and sets the default values.
-        /// </summary>
-        public GiveawayPackagesV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -58,7 +49,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayPackagesV1
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.GiveawayPackagesV1.GiveawayPackage>("packages", Packages);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -10,19 +10,15 @@ namespace Fourthwall.Client.Tests.Webhooks;
 
 /// <summary>Every event of Fourthwall's published contract arrives as its typed event.</summary>
 [TestClass]
-public sealed class FourthwallWebhookContractTests
+public sealed class FourthwallWebhookContractTests(TestContext testContext)
 {
-    private readonly FourthwallWebhookHandler _handler = new(
-        new FourthwallWebhookSignatureVerifier()
-    );
+    private readonly FourthwallWebhookHandler _handler = new();
 
-    public TestContext TestContext { get; set; } = null!;
-
-    public static IEnumerable<object[]> ContractEventTypes
+    public static IEnumerable<string> ContractEventTypes
     {
         get
         {
-            using JsonDocument contract = JsonDocument.Parse(
+            using var contract = JsonDocument.Parse(
                 File.ReadAllBytes(Path.Join(AppContext.BaseDirectory, "fourthwall-platform.json"))
             );
             return
@@ -30,7 +26,7 @@ public sealed class FourthwallWebhookContractTests
                 .. contract
                     .RootElement.GetProperty("webhooks")
                     .EnumerateObject()
-                    .Select(static webhook => new object[] { webhook.Name }),
+                    .Select(static webhook => webhook.Name),
             ];
         }
     }
@@ -43,7 +39,8 @@ public sealed class FourthwallWebhookContractTests
 
         Assert.AreEqual(200, result.Response.StatusCode, result.FailureReason);
         Assert.IsTrue(result.IsKnownEvent);
-        Assert.AreEqual(type, result.Event?.Type);
+        Assert.IsNotNull(result.Event);
+        Assert.AreEqual(type, result.Event.Type);
     }
 
     [TestMethod]
@@ -57,7 +54,9 @@ public sealed class FourthwallWebhookContractTests
         FourthwallDonationWebhookEvent donation =
             Assert.IsInstanceOfType<FourthwallDonationWebhookEvent>(result.Event);
         Assert.AreEqual("Sam", donation.Data.Username);
-        Assert.AreEqual(10.5, donation.Data.Amounts?.Total?.Value);
+        Assert.IsNotNull(donation.Data.Amounts);
+        Assert.IsNotNull(donation.Data.Amounts.Total);
+        Assert.AreEqual(10.5, donation.Data.Amounts.Total.Value);
         Assert.AreEqual("don-1", donation.RawData.GetProperty("id").GetString());
     }
 
@@ -110,6 +109,6 @@ public sealed class FourthwallWebhookContractTests
                 ),
             },
             new FourthwallWebhookOptions { SigningSecret = null },
-            TestContext.CancellationToken
+            testContext.CancellationToken
         );
 }

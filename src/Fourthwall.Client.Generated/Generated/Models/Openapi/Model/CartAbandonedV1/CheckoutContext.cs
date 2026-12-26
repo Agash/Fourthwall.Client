@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class CheckoutContext : IAdditionalDataHolder, IParsable
+    public partial class CheckoutContext : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The checkoutCreatedAt property</summary>
         public DateTimeOffset? CheckoutCreatedAt { get; set; }
         /// <summary>The checkoutId property</summary>
@@ -42,13 +40,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1
 #else
         public string Status { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1.CheckoutContext"/> and sets the default values.
-        /// </summary>
-        public CheckoutContext()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -86,7 +77,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartAbandonedV1
             writer.WriteDateTimeOffsetValue("checkoutUpdatedAt", CheckoutUpdatedAt);
             writer.WriteStringValue("currentStep", CurrentStep);
             writer.WriteStringValue("status", Status);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

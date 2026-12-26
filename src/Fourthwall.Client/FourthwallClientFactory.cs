@@ -1,44 +1,67 @@
-﻿using Fourthwall.Client.Abstractions;
+using Fourthwall.Client.Abstractions;
 using Fourthwall.Client.Authentication;
 using Fourthwall.Client.Generated;
-using Fourthwall.Client.Options;
+using Fourthwall.Client.Generated.Membership;
+using Fourthwall.Client.Generated.Storefront;
 using Microsoft.Kiota.Abstractions.Authentication;
 using Microsoft.Kiota.Http.HttpClientLibrary;
 
 namespace Fourthwall.Client;
 
 /// <summary>
-/// Creates configured <see cref="FourthwallApiClient"/> instances.
+/// Creates the API clients. Their requests go through the <see cref="HttpClientName"/> client of
+/// <see cref="IHttpClientFactory"/>, which <c>AddFourthwallClient</c> configures with Kiota's middleware.
 /// </summary>
-public sealed class FourthwallClientFactory : IFourthwallClientFactory
+/// <param name="httpClients">Creates the <see cref="HttpClientName"/> clients.</param>
+public sealed class FourthwallClientFactory(IHttpClientFactory httpClients)
+    : IFourthwallClientFactory
 {
-    private static readonly Uri _baseUri = new("https://api.fourthwall.com");
+    /// <summary>The name of the <see cref="HttpClient"/> every request goes through.</summary>
+    public const string HttpClientName = "Fourthwall";
 
-    /// <inheritdoc />
-    public FourthwallApiClient CreateWithBasicAuth(FourthwallBasicAuthOptions options)
+    private const string ApiAddress = "https://api.fourthwall.com";
+    private const string StorefrontHost = "storefront-api.fourthwall.com";
+
+    private readonly IHttpClientFactory _httpClients = httpClients
+        ?? throw new ArgumentNullException(nameof(httpClients));
+
+    /// <inheritdoc/>
+    public FourthwallApiClient CreatePlatformClient(FourthwallCredentials credentials) =>
+        new(Adapter(SignedInWith(credentials), ApiAddress));
+
+    /// <inheritdoc/>
+    public FourthwallMembershipClient CreateMembershipClient(FourthwallCredentials credentials) =>
+        new(Adapter(SignedInWith(credentials), ApiAddress));
+
+    /// <inheritdoc/>
+    public FourthwallStorefrontClient CreateStorefrontClient(string storefrontToken)
     {
-        ArgumentNullException.ThrowIfNull(options);
-
-        return CreateClient(
-            new FourthwallBasicAuthenticationProvider(options.Username, options.Password)
+        ArgumentException.ThrowIfNullOrWhiteSpace(storefrontToken);
+        return new FourthwallStorefrontClient(
+            Adapter(
+                new ApiKeyAuthenticationProvider(
+                    storefrontToken,
+                    "storefront_token",
+                    ApiKeyAuthenticationProvider.KeyLocation.QueryParameter,
+                    StorefrontHost
+                ),
+                $"https://{StorefrontHost}"
+            )
         );
     }
 
-    /// <inheritdoc />
-    public FourthwallApiClient CreateWithBearerToken(string accessToken)
+    private static FourthwallAuthenticationProvider SignedInWith(FourthwallCredentials credentials)
     {
-        ArgumentException.ThrowIfNullOrEmpty(accessToken);
-
-        return CreateClient(new FourthwallBearerAuthenticationProvider(accessToken));
+        ArgumentNullException.ThrowIfNull(credentials);
+        return new FourthwallAuthenticationProvider(credentials);
     }
 
-    private static FourthwallApiClient CreateClient(IAuthenticationProvider authenticationProvider)
-    {
-        HttpClientRequestAdapter adapter = new(authenticationProvider)
+    private HttpClientRequestAdapter Adapter(
+        IAuthenticationProvider authentication,
+        string address
+    ) =>
+        new(authentication, httpClient: _httpClients.CreateClient(HttpClientName))
         {
-            BaseUrl = _baseUri.ToString(),
+            BaseUrl = address,
         };
-
-        return new FourthwallApiClient(adapter);
-    }
 }

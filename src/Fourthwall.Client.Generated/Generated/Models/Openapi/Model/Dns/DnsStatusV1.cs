@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Dns
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DnsStatusV1 : IAdditionalDataHolder, IParsable
+    public partial class DnsStatusV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The dnsProvider property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,13 +48,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Dns
         public bool? SslSynced { get; set; }
         /// <summary>The status property</summary>
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.Dns.DnsStatusV1_status? Status { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Dns.DnsStatusV1"/> and sets the default values.
-        /// </summary>
-        public DnsStatusV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -96,7 +87,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Dns
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.Dns.DnsRecordV1>("records", Records);
             writer.WriteBoolValue("sslSynced", SslSynced);
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Dns.DnsStatusV1_status>("status", Status);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

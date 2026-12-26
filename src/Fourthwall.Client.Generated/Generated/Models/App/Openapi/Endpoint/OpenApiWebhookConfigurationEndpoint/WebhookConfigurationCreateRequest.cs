@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiWebhook
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WebhookConfigurationCreateRequest : IAdditionalDataHolder, IParsable
+    public partial class WebhookConfigurationCreateRequest : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The allowedTypes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -30,13 +28,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiWebhook
 #else
         public string Url { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiWebhookConfigurationEndpoint.WebhookConfigurationCreateRequest"/> and sets the default values.
-        /// </summary>
-        public WebhookConfigurationCreateRequest()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -68,7 +59,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiWebhook
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfEnumValues<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiWebhookConfigurationEndpoint.WebhookConfigurationCreateRequest_allowedTypes>("allowedTypes", AllowedTypes);
             writer.WriteStringValue("url", Url);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

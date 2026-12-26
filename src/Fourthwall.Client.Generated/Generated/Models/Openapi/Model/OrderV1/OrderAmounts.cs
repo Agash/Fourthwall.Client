@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OrderAmounts : IAdditionalDataHolder, IParsable
+    public partial class OrderAmounts : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The discount property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +69,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
         public global::Fourthwall.Client.Generated.Models.Money Total { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.OrderAmounts"/> and sets the default values.
-        /// </summary>
-        public OrderAmounts()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.OrderAmounts"/></returns>
@@ -118,7 +109,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Money>("subtotal", Subtotal);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Money>("tax", Tax);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Money>("total", Total);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

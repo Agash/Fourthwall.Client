@@ -12,10 +12,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
     /// Request to create a product. The shape is discriminated by the `type` field.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class CreateProductRequestV1 : IAdditionalDataHolder, IComposedTypeWrapper, IParsable
+    public partial class CreateProductRequestV1 : IComposedTypeWrapper, IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.CreateCustomizationProductRequestV1"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,13 +46,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
 #else
         public string Type { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.CreateProductRequestV1"/> and sets the default values.
-        /// </summary>
-        public CreateProductRequestV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -126,7 +117,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
             {
                 writer.WriteStringValue(null, Type);
             }
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

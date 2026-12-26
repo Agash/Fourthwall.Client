@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Cancellation status for a single fulfillment
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class FulfillmentCancellationInfoV1 : IAdditionalDataHolder, IParsable
+    public partial class FulfillmentCancellationInfoV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether this fulfillment can be cancelled without forceCancel</summary>
         public bool? Cancellable { get; set; }
         /// <summary>Whether this fulfillment can be cancelled with forceCancel=true</summary>
@@ -53,13 +51,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public string Status { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.FulfillmentCancellationInfoV1"/> and sets the default values.
-        /// </summary>
-        public FulfillmentCancellationInfoV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -101,7 +92,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteStringValue("notCancellableReason", NotCancellableReason);
             writer.WriteStringValue("provider", Provider);
             writer.WriteStringValue("status", Status);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

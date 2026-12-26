@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Region dimensions
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class RegionDimensionsV1 : IAdditionalDataHolder, IParsable
+    public partial class RegionDimensionsV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>DPI (dots per inch)</summary>
         public int? Dpi { get; set; }
         /// <summary>Height in inches</summary>
@@ -25,13 +23,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public int? PixelsHeight { get; set; }
         /// <summary>Width in pixels</summary>
         public int? PixelsWidth { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.RegionDimensionsV1"/> and sets the default values.
-        /// </summary>
-        public RegionDimensionsV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -69,7 +60,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteDoubleValue("inchesWidth", InchesWidth);
             writer.WriteIntValue("pixelsHeight", PixelsHeight);
             writer.WriteIntValue("pixelsWidth", PixelsWidth);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

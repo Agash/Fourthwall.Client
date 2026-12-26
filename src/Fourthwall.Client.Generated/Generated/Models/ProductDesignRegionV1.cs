@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models
     /// A product region paired with the registered media image to render on it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ProductDesignRegionV1 : IAdditionalDataHolder, IParsable
+    public partial class ProductDesignRegionV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Id of a registered media-library image to render on the region. Register the image first via `POST /open-api/v1.0/media/images` and pass the returned id here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -41,13 +39,6 @@ namespace Fourthwall.Client.Generated.Models
 #else
         public string Region { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.ProductDesignRegionV1"/> and sets the default values.
-        /// </summary>
-        public ProductDesignRegionV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -83,7 +74,6 @@ namespace Fourthwall.Client.Generated.Models
             writer.WriteStringValue("placementId", PlacementId);
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.ProductDesignRegionV1_placementStrategy>("placementStrategy", PlacementStrategy);
             writer.WriteStringValue("region", Region);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

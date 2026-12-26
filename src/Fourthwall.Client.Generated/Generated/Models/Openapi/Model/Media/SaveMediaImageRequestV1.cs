@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Media
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class SaveMediaImageRequestV1 : IAdditionalDataHolder, IParsable
+    public partial class SaveMediaImageRequestV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The fileUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -26,13 +24,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Media
         public int? Height { get; set; }
         /// <summary>The width property</summary>
         public int? Width { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Media.SaveMediaImageRequestV1"/> and sets the default values.
-        /// </summary>
-        public SaveMediaImageRequestV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -66,7 +57,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Media
             writer.WriteStringValue("fileUrl", FileUrl);
             writer.WriteIntValue("height", Height);
             writer.WriteIntValue("width", Width);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

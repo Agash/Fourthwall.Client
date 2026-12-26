@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class CartV1 : IAdditionalDataHolder, IParsable
+    public partial class CartV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,18 +31,11 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartV1
         /// <summary>Custom metadata key-value pairs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1_metadata? Metadata { get; set; }
+        public UntypedNode? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1_metadata Metadata { get; set; }
+        public UntypedNode Metadata { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1.CartV1"/> and sets the default values.
-        /// </summary>
-        public CartV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -65,7 +56,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartV1
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1.CartItemV1>(global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1.CartItemV1.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1_metadata>(global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -77,8 +68,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.CartV1
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1.CartItemV1>("items", Items);
-            writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.CartV1_metadata>("metadata", Metadata);
-            writer.WriteAdditionalData(AdditionalData);
+            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
         }
     }
 }

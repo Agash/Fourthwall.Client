@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Request to set the products in a collection
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class UpdateCollectionProductsV1Request : IAdditionalDataHolder, IParsable
+    public partial class UpdateCollectionProductsV1Request : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Full list of product IDs to set in the collection</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,13 +21,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public List<Guid?> OfferIds { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.UpdateCollectionProductsV1Request"/> and sets the default values.
-        /// </summary>
-        public UpdateCollectionProductsV1Request()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -59,7 +50,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<Guid?>("offerIds", OfferIds);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class KudosOrderV1 : IAdditionalDataHolder, IParsable
+    public partial class KudosOrderV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The createdAt property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>Unique identifier for this kudos contribution</summary>
@@ -67,13 +65,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.KudosMoneyV1 Total { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.KudosOrderV1"/> and sets the default values.
-        /// </summary>
-        public KudosOrderV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.KudosOrderV1"/></returns>
@@ -116,7 +107,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.KudosOrderV1_state>("state", State);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.KudosSupporterV1>("supporter", Supporter);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.KudosMoneyV1>("total", Total);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

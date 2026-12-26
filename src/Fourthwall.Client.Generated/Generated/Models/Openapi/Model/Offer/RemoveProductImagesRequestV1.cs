@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
     /// Request to remove images from a product
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class RemoveProductImagesRequestV1 : IAdditionalDataHolder, IParsable
+    public partial class RemoveProductImagesRequestV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>List of image URLs to remove</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,13 +21,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
 #else
         public List<string> ImageUrls { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.RemoveProductImagesRequestV1"/> and sets the default values.
-        /// </summary>
-        public RemoveProductImagesRequestV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -59,7 +50,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("imageUrls", ImageUrls);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

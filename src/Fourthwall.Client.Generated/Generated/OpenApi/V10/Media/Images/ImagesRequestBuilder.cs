@@ -37,40 +37,21 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Media.Images
         /// <summary>
         /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Retrieves a page of images from the shop&apos;s media library. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
-        /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse"/></returns>
+        /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse?> GetAsImagesGetResponseAsync(Action<RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1?> GetAsync(Action<RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse> GetAsImagesGetResponseAsync(Action<RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1> GetAsync(Action<RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse>(requestInfo, global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
-        }
-        /// <summary>
-        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Retrieves a page of images from the shop&apos;s media library. The maximum page size is 100 - larger values are capped at 100.
-        /// </summary>
-        /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse"/></returns>
-        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("This method is obsolete. Use GetAsImagesGetResponseAsync instead.")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse?> GetAsync(Action<RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#nullable restore
-#else
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse> GetAsync(Action<RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#endif
-            var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse>(requestInfo, global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1>(requestInfo, global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Persists an uploaded image in the media library after the client has PUT it to the signed URL
@@ -144,77 +125,6 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Media.Images
             return new global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1"/>, List&lt;global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1&gt;
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ImagesGetResponse : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1? ImagesGetResponseMediaImageV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1 ImagesGetResponseMediaImageV1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type List&lt;global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1&gt;</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public List<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1>? MediaImageV1 { get; set; }
-#nullable restore
-#else
-            public List<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1> MediaImageV1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesGetResponse();
-                if("com.fourthwall.openapi.model.OpenApiPageResponseCom.fourthwall.openapi.model.media.MediaImageV1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.ImagesGetResponseMediaImageV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1();
-                }
-                else if(parseNode.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1>(global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1.CreateFromDiscriminatorValue)?.AsList() is List<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1> mediaImageV1Value)
-                {
-                    result.MediaImageV1 = mediaImageV1Value;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ImagesGetResponseMediaImageV1 != null)
-                {
-                    return ImagesGetResponseMediaImageV1.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(ImagesGetResponseMediaImageV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1>(null, ImagesGetResponseMediaImageV1);
-                }
-                else if(MediaImageV1 != null)
-                {
-                    writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1>(null, MediaImageV1);
-                }
-            }
-        }
-        /// <summary>
         /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Retrieves a page of images from the shop&apos;s media library. The maximum page size is 100 - larger values are capped at 100.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -227,93 +137,6 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Media.Images
             /// <summary>Number of elements per page. The maximum page size is 100 - larger values are capped at 100.</summary>
             [QueryParameter("size")]
             public int? Size { get; set; }
-        }
-        /// <summary>
-        /// Configuration for the request such as headers, query parameters, and middleware options.
-        /// </summary>
-        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ImagesRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesRequestBuilderGetQueryParameters>
-        {
-        }
-        /// <summary>
-        /// Configuration for the request such as headers, query parameters, and middleware options.
-        /// </summary>
-        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ImagesRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
-        {
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1"/>, List&lt;global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1&gt;
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ImagesResponse : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1? ImagesResponseMediaImageV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1 ImagesResponseMediaImageV1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type List&lt;global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1&gt;</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public List<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1>? MediaImageV1 { get; set; }
-#nullable restore
-#else
-            public List<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1> MediaImageV1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.ImagesRequestBuilder.ImagesResponse();
-                if("com.fourthwall.openapi.model.OpenApiPageResponseCom.fourthwall.openapi.model.media.MediaImageV1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.ImagesResponseMediaImageV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1();
-                }
-                else if(parseNode.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1>(global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1.CreateFromDiscriminatorValue)?.AsList() is List<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1> mediaImageV1Value)
-                {
-                    result.MediaImageV1 = mediaImageV1Value;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ImagesResponseMediaImageV1 != null)
-                {
-                    return ImagesResponseMediaImageV1.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(ImagesResponseMediaImageV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Media.MediaImageV1>(null, ImagesResponseMediaImageV1);
-                }
-                else if(MediaImageV1 != null)
-                {
-                    writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.OpenApi.V10.Media.Images.MediaImageV1>(null, MediaImageV1);
-                }
-            }
         }
     }
 }

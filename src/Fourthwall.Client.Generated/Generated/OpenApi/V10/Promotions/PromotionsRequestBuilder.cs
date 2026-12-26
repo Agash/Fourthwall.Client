@@ -75,37 +75,16 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse?> PostAsPromotionsPostResponseAsync(global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse?> PostAsync(global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse> PostAsPromotionsPostResponseAsync(global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse> PostAsync(global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse>(requestInfo, global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
-        }
-        /// <summary>
-        /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Creates a promotion
-        /// </summary>
-        /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse"/></returns>
-        /// <param name="body">The request body</param>
-        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("This method is obsolete. Use PostAsPromotionsPostResponseAsync instead.")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse?> PostAsync(global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#nullable restore
-#else
-        public async Task<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse> PostAsync(global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#endif
-            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
-            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse>(requestInfo, global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*Returns all promotions. The maximum page size is 100 - larger values are capped at 100.
@@ -430,157 +409,6 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Promotions
             /// <summary>Number of elements per page. The maximum page size is 100 - larger values are capped at 100.</summary>
             [QueryParameter("size")]
             public int? Size { get; set; }
-        }
-        /// <summary>
-        /// Configuration for the request such as headers, query parameters, and middleware options.
-        /// </summary>
-        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PromotionsRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsRequestBuilderGetQueryParameters>
-        {
-        }
-        /// <summary>
-        /// Configuration for the request such as headers, query parameters, and middleware options.
-        /// </summary>
-        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PromotionsRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
-        {
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PromotionsResponse : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1? AutoApplyingShopPromotionV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1 AutoApplyingShopPromotionV1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1? MultiMembershipsPromotionV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1 MultiMembershipsPromotionV1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1? MultiShopPromotionV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1 MultiShopPromotionV1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1? SingleMembershipsPromotionV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1 SingleMembershipsPromotionV1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1? SingleShopPromotionV1 { get; set; }
-#nullable restore
-#else
-            public global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1 SingleShopPromotionV1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-                var result = new global::Fourthwall.Client.Generated.OpenApi.V10.Promotions.PromotionsRequestBuilder.PromotionsResponse();
-                if("SHOP_AUTO_APPLYING".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.AutoApplyingShopPromotionV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1();
-                }
-                else if("MEMBERSHIPS_MULTI".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.MultiMembershipsPromotionV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1();
-                }
-                else if("SHOP_MULTI".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.MultiShopPromotionV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1();
-                }
-                else if("MEMBERSHIPS_SINGLE".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.SingleMembershipsPromotionV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1();
-                }
-                else if("SHOP_SINGLE".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-                {
-                    result.SingleShopPromotionV1 = new global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(AutoApplyingShopPromotionV1 != null)
-                {
-                    return AutoApplyingShopPromotionV1.GetFieldDeserializers();
-                }
-                else if(MultiMembershipsPromotionV1 != null)
-                {
-                    return MultiMembershipsPromotionV1.GetFieldDeserializers();
-                }
-                else if(MultiShopPromotionV1 != null)
-                {
-                    return MultiShopPromotionV1.GetFieldDeserializers();
-                }
-                else if(SingleMembershipsPromotionV1 != null)
-                {
-                    return SingleMembershipsPromotionV1.GetFieldDeserializers();
-                }
-                else if(SingleShopPromotionV1 != null)
-                {
-                    return SingleShopPromotionV1.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(AutoApplyingShopPromotionV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1>(null, AutoApplyingShopPromotionV1);
-                }
-                else if(MultiMembershipsPromotionV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1>(null, MultiMembershipsPromotionV1);
-                }
-                else if(MultiShopPromotionV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1>(null, MultiShopPromotionV1);
-                }
-                else if(SingleMembershipsPromotionV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1>(null, SingleMembershipsPromotionV1);
-                }
-                else if(SingleShopPromotionV1 != null)
-                {
-                    writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1>(null, SingleShopPromotionV1);
-                }
-            }
         }
     }
 }

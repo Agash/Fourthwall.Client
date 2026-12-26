@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Dimensions : IAdditionalDataHolder, IParsable
+    public partial class Dimensions : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The height property</summary>
         public double? Height { get; set; }
         /// <summary>The length property</summary>
@@ -28,13 +26,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
 #endif
         /// <summary>The width property</summary>
         public double? Width { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.Dimensions"/> and sets the default values.
-        /// </summary>
-        public Dimensions()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -70,7 +61,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.Offer
             writer.WriteDoubleValue("length", Length);
             writer.WriteStringValue("unit", Unit);
             writer.WriteDoubleValue("width", Width);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

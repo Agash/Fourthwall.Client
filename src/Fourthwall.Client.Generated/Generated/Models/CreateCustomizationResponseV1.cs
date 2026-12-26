@@ -12,10 +12,8 @@ namespace Fourthwall.Client.Generated.Models
     /// Response from creating a customization. `pipelineId` and `images` are populated only when `regions` were supplied in the request.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class CreateCustomizationResponseV1 : IAdditionalDataHolder, IParsable
+    public partial class CreateCustomizationResponseV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Id of the newly created customization sketch.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,13 +38,6 @@ namespace Fourthwall.Client.Generated.Models
 #else
         public string PipelineId { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.CreateCustomizationResponseV1"/> and sets the default values.
-        /// </summary>
-        public CreateCustomizationResponseV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -80,7 +71,6 @@ namespace Fourthwall.Client.Generated.Models
             writer.WriteStringValue("customizationId", CustomizationId);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.Designpipeline.DesignPipelineImageV1>("images", Images);
             writer.WriteStringValue("pipelineId", PipelineId);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

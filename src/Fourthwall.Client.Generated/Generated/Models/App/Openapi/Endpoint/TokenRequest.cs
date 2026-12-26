@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
     /// OAuth 2.0 token request
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class TokenRequest : IAdditionalDataHolder, IParsable
+    public partial class TokenRequest : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>OAuth application client ID</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -66,13 +64,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
         public string RefreshToken { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest"/> and sets the default values.
-        /// </summary>
-        public TokenRequest()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest"/></returns>
@@ -113,7 +104,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest_grant_type>("grant_type", GrantType);
             writer.WriteStringValue("redirect_uri", RedirectUri);
             writer.WriteStringValue("refresh_token", RefreshToken);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

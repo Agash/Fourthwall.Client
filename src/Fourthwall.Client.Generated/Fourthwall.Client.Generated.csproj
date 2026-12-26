@@ -2,117 +2,24 @@
   <PropertyGroup>
     <TargetFrameworks>net11.0;net10.0</TargetFrameworks>
     <IsAotCompatible>true</IsAotCompatible>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
     <PackageId>Fourthwall.Client.Generated</PackageId>
     <Title>Fourthwall.Client.Generated</Title>
-    <Authors>Agash</Authors>
-    <Company>Agash</Company>
-    <Description>Generated Kiota client for the Fourthwall Platform API.</Description>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryType>git</RepositoryType>
+    <Description>Generated Kiota clients for the Fourthwall Platform, Membership and Storefront APIs.</Description>
     <NoWarn>CS1591</NoWarn>
-    <MinVerTagPrefix>v</MinVerTagPrefix>
-    <EmbedUntrackedSources>true</EmbedUntrackedSources>
-  </PropertyGroup>
-
-  <!--
-    Kiota code-generation settings.
-
-    Normal build   : generation runs automatically when Generated/ is empty (e.g. fresh clone).
-    Refresh spec   : dotnet build -f net11.0 -p:DownloadSpec=true  — downloads the published contract, corrects its defects
-                     (scripts/patch-openapi.cs) and regenerates.
-    Skip entirely  : dotnet build -p:SkipKiotaGeneration=true  — skip auto-generation (CI with pre-generated output).
-  -->
-  <PropertyGroup>
-    <KiotaSpecUrl>https://docs.fourthwall.com/openapi/platform.json</KiotaSpecUrl>
-    <KiotaSpecFile>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), '..', '..', 'specs', 'fourthwall-platform.json'))</KiotaSpecFile>
-    <KiotaPatchScript>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), '..', '..', 'scripts', 'patch-openapi.cs'))</KiotaPatchScript>
-    <KiotaOutputDir>$([MSBuild]::NormalizePath($(MSBuildThisFileDirectory), 'Generated'))</KiotaOutputDir>
-    <KiotaDownloadDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(BaseIntermediateOutputPath)))</KiotaDownloadDir>
-    <DownloadSpec>false</DownloadSpec>
-    <SkipKiotaGeneration>false</SkipKiotaGeneration>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Kiota.Abstractions" />
     <PackageReference Include="Microsoft.Kiota.Http.HttpClientLibrary" />
-    <PackageReference Include="Microsoft.Kiota.Serialization.Json" />
     <PackageReference Include="Microsoft.Kiota.Serialization.Form" />
+    <PackageReference Include="Microsoft.Kiota.Serialization.Json" />
     <PackageReference Include="Microsoft.Kiota.Serialization.Multipart" />
     <PackageReference Include="Microsoft.Kiota.Serialization.Text" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="DotNet.ReproducibleBuilds" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="MinVer" PrivateAssets="all" />
-    <PackageReference Include="DotNet.ReproducibleBuilds" PrivateAssets="all" />
   </ItemGroup>
-
-  <!-- Downloads and corrects the latest contract. Only runs when DownloadSpec=true. -->
-  <Target Name="DownloadFourthwallSpec"
-          BeforeTargets="RegenerateKiotaClient"
-          Condition="'$(DownloadSpec)' == 'true' and '$(SkipKiotaGeneration)' != 'true'">
-    <Message Importance="high" Text="[Fourthwall.Client.Generated] Downloading OpenAPI spec from $(KiotaSpecUrl)..." />
-    <DownloadFile
-      SourceUrl="$(KiotaSpecUrl)"
-      DestinationFolder="$(KiotaDownloadDir)"
-      DestinationFileName="fourthwall-platform.published.json"
-      SkipUnchangedFiles="false" />
-    <Exec Command="dotnet run --file &quot;$(KiotaPatchScript)&quot; -- &quot;$(KiotaDownloadDir)fourthwall-platform.published.json&quot; &quot;$(KiotaSpecFile)&quot;" />
-    <Message Importance="high" Text="[Fourthwall.Client.Generated] Spec written to $(KiotaSpecFile)." />
-  </Target>
-
-  <!--
-    Auto-runs Kiota generation before CoreCompile when:
-      - Generated/ contains no .cs files (fresh clone / after clean), OR
-      - DownloadSpec=true was passed (spec was just refreshed).
-    Newly generated files are explicitly added to the Compile item group so they
-    participate in the current compilation pass even on the very first build.
-    Kiota is pinned as a local tool (.config/dotnet-tools.json) so every machine generates the same
-    output; run `dotnet tool restore` once.
-  -->
-  <Target Name="RegenerateKiotaClient"
-          BeforeTargets="CoreCompile"
-          Condition="'$(SkipKiotaGeneration)' != 'true'">
-
-    <!-- Use relative paths so globs work regardless of OS path-separator in $(KiotaOutputDir). -->
-    <ItemGroup>
-      <_ExistingGeneratedFiles Include="Generated/**/*.cs" />
-    </ItemGroup>
-
-    <PropertyGroup>
-      <_NeedsGeneration Condition="'@(_ExistingGeneratedFiles)' == '' or '$(DownloadSpec)' == 'true'">true</_NeedsGeneration>
-      <_NeedsGeneration Condition="'$(_NeedsGeneration)' == ''">false</_NeedsGeneration>
-    </PropertyGroup>
-
-    <Message Importance="high"
-             Condition="'$(_NeedsGeneration)' == 'true'"
-             Text="[Fourthwall.Client.Generated] Running Kiota generation (local tool; run 'dotnet tool restore' first)..." />
-
-    <Exec Condition="'$(_NeedsGeneration)' == 'true'"
-          Command="dotnet kiota generate --language CSharp --openapi &quot;$(KiotaSpecFile)&quot; --output &quot;$(KiotaOutputDir)&quot; --namespace-name Fourthwall.Client.Generated --class-name FourthwallApiClient --clean-output" />
-
-    <!-- Add generated files to Compile so a first-time generation isn't a two-pass affair. -->
-    <ItemGroup Condition="'$(_NeedsGeneration)' == 'true'">
-      <Compile Remove="Generated/**/*.cs" />
-      <Compile Include="Generated/**/*.cs" />
-    </ItemGroup>
-  </Target>
-
-  <!-- Removes Generated/ as part of dotnet clean so Rebuild triggers a fresh Kiota run. -->
-  <Target Name="CleanKiotaOutput"
-          AfterTargets="CoreClean"
-          Condition="'$(SkipKiotaGeneration)' != 'true'">
-    <!-- Use relative path glob — $(KiotaOutputDir) uses OS-native separators that
-         MSBuild's glob engine won't mix with the wildcard forward-slashes. -->
-    <ItemGroup>
-      <_KiotaFilesToDelete Include="Generated/**/*" />
-    </ItemGroup>
-    <Delete Files="@(_KiotaFilesToDelete)" />
-    <RemoveDir Directories="$(KiotaOutputDir)" />
-  </Target>
-
 </Project>

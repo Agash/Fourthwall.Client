@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Size variant within a color variant
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ProductTemplateSizeVariantV1 : IAdditionalDataHolder, IParsable
+    public partial class ProductTemplateSizeVariantV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether this size is available for order</summary>
         public bool? Available { get; set; }
         /// <summary>Variant price</summary>
@@ -41,13 +39,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public string VariantId { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateSizeVariantV1"/> and sets the default values.
-        /// </summary>
-        public ProductTemplateSizeVariantV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -83,7 +74,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.MoneyV1>("price", Price);
             writer.WriteStringValue("size", Size);
             writer.WriteStringValue("variantId", VariantId);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductIm
     /// Request to attach images to a product
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class AttachProductImagesRequestV1 : IAdditionalDataHolder, IParsable
+    public partial class AttachProductImagesRequestV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>List of images to attach</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,13 +21,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductIm
 #else
         public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductImagesRequestV1.ImageInput> Images { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductImagesRequestV1.AttachProductImagesRequestV1"/> and sets the default values.
-        /// </summary>
-        public AttachProductImagesRequestV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -59,7 +50,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductIm
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductImagesRequestV1.ImageInput>("images", Images);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

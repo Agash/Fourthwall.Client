@@ -10,11 +10,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCo
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class PromotionV1 : IAdditionalDataHolder, IParsable
+    public partial class PromotionV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The page property</summary>
         public int? Page { get; set; }
         /// <summary>The results property</summary>
@@ -31,13 +29,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCo
         public int? Total { get; set; }
         /// <summary>The totalPages property</summary>
         public int? TotalPages { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCom.Fourthwall.Openapi.Model.Promotions.PromotionV1"/> and sets the default values.
-        /// </summary>
-        public PromotionV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -75,7 +66,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OpenApiPageResponseCo
             writer.WriteIntValue("size", Size);
             writer.WriteIntValue("total", Total);
             writer.WriteIntValue("totalPages", TotalPages);
-            writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.AutoApplyingShopPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiMembershipsPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.MultiShopPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleMembershipsPromotionV1"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Promotions.SingleShopPromotionV1"/>

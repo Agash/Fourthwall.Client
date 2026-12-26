@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Image : IAdditionalDataHolder, IParsable
+    public partial class Image : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The original height of the image in pixels.</summary>
         public int? Height { get; set; }
         /// <summary>The id property</summary>
@@ -42,13 +40,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #endif
         /// <summary>The original width of the image in pixels.</summary>
         public int? Width { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Image"/> and sets the default values.
-        /// </summary>
-        public Image()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -86,7 +77,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteStringValue("transformedUrl", TransformedUrl);
             writer.WriteStringValue("url", Url);
             writer.WriteIntValue("width", Width);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

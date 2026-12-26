@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Fourthwall.Client.Models;
@@ -14,7 +14,7 @@ namespace Fourthwall.Client.Models;
 public sealed record FourthwallWebhookEnvelope
 {
     /// <summary>
-    /// Gets the value indicating whether the event contains test data.
+    /// Gets a value indicating whether the event contains test data.
     /// </summary>
     [JsonPropertyName("testMode")]
     public required bool TestMode { get; init; }

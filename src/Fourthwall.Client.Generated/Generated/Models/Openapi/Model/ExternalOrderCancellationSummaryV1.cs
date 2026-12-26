@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Summary of whether an external order can be cancelled
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ExternalOrderCancellationSummaryV1 : IAdditionalDataHolder, IParsable
+    public partial class ExternalOrderCancellationSummaryV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether the order can be cancelled (with or without forceCancel)</summary>
         public bool? Cancellable { get; set; }
         /// <summary>Number of items in cancellable fulfillments</summary>
@@ -55,13 +53,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.NotCancellableReasonV1 NotCancellableReason { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ExternalOrderCancellationSummaryV1"/> and sets the default values.
-        /// </summary>
-        public ExternalOrderCancellationSummaryV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -105,7 +96,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.FulfillmentCancellationInfoV1>("fulfillments", Fulfillments);
             writer.WriteIntValue("notCancellableItemCount", NotCancellableItemCount);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.NotCancellableReasonV1>("notCancellableReason", NotCancellableReason);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

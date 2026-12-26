@@ -10,11 +10,9 @@ namespace Fourthwall.Client.Generated.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class THANK_YOU_SENTPostRequestBody : IAdditionalDataHolder, IParsable
+    public partial class THANK_YOU_SENTPostRequestBody : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>API version of the webhook payload</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,13 +48,7 @@ namespace Fourthwall.Client.Generated.Models
         public string ShopId { get; set; }
 #endif
         /// <summary>Whether this event was sent in test mode</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public UntypedNode? TestMode { get; set; }
-#nullable restore
-#else
-        public UntypedNode TestMode { get; set; }
-#endif
+        public bool? TestMode { get; set; }
         /// <summary>The event type</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,13 +65,6 @@ namespace Fourthwall.Client.Generated.Models
 #else
         public string WebhookId { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.THANK_YOU_SENTPostRequestBody"/> and sets the default values.
-        /// </summary>
-        public THANK_YOU_SENTPostRequestBody()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -103,7 +88,7 @@ namespace Fourthwall.Client.Generated.Models
                 { "data", n => { Data = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.ThankYouV1>(global::Fourthwall.Client.Generated.Models.Openapi.Model.ThankYouV1.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "shopId", n => { ShopId = n.GetStringValue(); } },
-                { "testMode", n => { TestMode = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "testMode", n => { TestMode = n.GetBoolValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "webhookId", n => { WebhookId = n.GetStringValue(); } },
             };
@@ -120,10 +105,9 @@ namespace Fourthwall.Client.Generated.Models
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.ThankYouV1>("data", Data);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("shopId", ShopId);
-            writer.WriteObjectValue<UntypedNode>("testMode", TestMode);
+            writer.WriteBoolValue("testMode", TestMode);
             writer.WriteStringValue("type", Type);
             writer.WriteStringValue("webhookId", WebhookId);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

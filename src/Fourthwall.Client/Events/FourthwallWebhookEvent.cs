@@ -7,7 +7,7 @@ namespace Fourthwall.Client.Events;
 /// The base of all Fourthwall webhook events. Each event kind is a record that adds its typed <c>Data</c>.
 /// </summary>
 /// <param name="Envelope">The delivery the event arrived in.</param>
-public abstract record FourthwallWebhookEvent(FourthwallWebhookEnvelope Envelope)
+public closed record FourthwallWebhookEvent(FourthwallWebhookEnvelope Envelope)
 {
     /// <summary>Gets the unique event identifier.</summary>
     public string Id => Envelope.Id;
@@ -31,7 +31,7 @@ public abstract record FourthwallWebhookEvent(FourthwallWebhookEnvelope Envelope
     public bool TestMode => Envelope.TestMode;
 
     /// <summary>
-    /// The event's <c>data</c> object exactly as Fourthwall sent it. Unlike the typed model it serializes with
+    /// Gets the event's <c>data</c> object exactly as Fourthwall sent it. Unlike the typed model it serializes with
     /// System.Text.Json without reflection, so it is what to store or forward when the event has to outlive the
     /// request (a journal, a queue).
     /// </summary>

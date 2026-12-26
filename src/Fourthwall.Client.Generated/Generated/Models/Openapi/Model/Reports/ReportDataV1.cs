@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Reports
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class ReportDataV1 : IAdditionalDataHolder, IParsable
+    public partial class ReportDataV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The columns property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,10 +31,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Reports
         /// <summary>The rows property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.Reports.ReportDataV1_rows>? Rows { get; set; }
+        public UntypedNode? Rows { get; set; }
 #nullable restore
 #else
-        public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.Reports.ReportDataV1_rows> Rows { get; set; }
+        public UntypedNode Rows { get; set; }
 #endif
         /// <summary>The summary property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -46,13 +44,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Reports
 #else
         public UntypedNode Summary { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Reports.ReportDataV1"/> and sets the default values.
-        /// </summary>
-        public ReportDataV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -73,7 +64,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Reports
             {
                 { "columns", n => { Columns = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "reportId", n => { ReportId = n.GetStringValue(); } },
-                { "rows", n => { Rows = n.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.Reports.ReportDataV1_rows>(global::Fourthwall.Client.Generated.Models.Openapi.Model.Reports.ReportDataV1_rows.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "rows", n => { Rows = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "summary", n => { Summary = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
@@ -86,9 +77,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Reports
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("columns", Columns);
             writer.WriteStringValue("reportId", ReportId);
-            writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.Reports.ReportDataV1_rows>("rows", Rows);
+            writer.WriteObjectValue<UntypedNode>("rows", Rows);
             writer.WriteObjectValue<UntypedNode>("summary", Summary);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

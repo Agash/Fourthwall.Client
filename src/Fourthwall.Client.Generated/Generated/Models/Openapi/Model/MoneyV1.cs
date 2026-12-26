@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Money amount with currency
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class MoneyV1 : IAdditionalDataHolder, IParsable
+    public partial class MoneyV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Amount value</summary>
         public double? Amount { get; set; }
         /// <summary>Currency code (ISO 4217)</summary>
@@ -25,13 +23,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #else
         public string Currency { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.MoneyV1"/> and sets the default values.
-        /// </summary>
-        public MoneyV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -63,7 +54,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -11,11 +11,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OrderV1 : IAdditionalDataHolder, IParsable
+    public partial class OrderV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The amounts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -79,10 +77,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
         /// <summary>Custom metadata passed during cart creation. Null for orders without metadata.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1_metadata? Metadata { get; set; }
+        public UntypedNode? Metadata { get; set; }
 #nullable restore
 #else
-        public global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1_metadata Metadata { get; set; }
+        public UntypedNode Metadata { get; set; }
 #endif
         /// <summary>The offers property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -145,13 +143,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
         public string Username { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.OrderV1"/> and sets the default values.
-        /// </summary>
-        public OrderV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.OrderV1"/></returns>
@@ -178,7 +169,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
                 { "friendlyId", n => { FriendlyId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
-                { "metadata", n => { Metadata = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1_metadata>(global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1_metadata.CreateFromDiscriminatorValue); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "offers", n => { Offers = n.GetCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferOrderV1>(global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferOrderV1.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "promotionId", n => { PromotionId = n.GetStringValue(); } },
                 { "shipping", n => { Shipping = n.GetObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Shipping>(global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Shipping.CreateFromDiscriminatorValue); } },
@@ -206,7 +197,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
             writer.WriteStringValue("friendlyId", FriendlyId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("message", Message);
-            writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1_metadata>("metadata", Metadata);
+            writer.WriteObjectValue<UntypedNode>("metadata", Metadata);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferOrderV1>("offers", Offers);
             writer.WriteStringValue("promotionId", PromotionId);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Shipping>("shipping", Shipping);
@@ -216,7 +207,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.TrackingParams>("trackingParams", TrackingParams);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("username", Username);
-            writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Source.GiveawayLinks"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Source.Order"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Source.SamplesOrder"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OrderV1.Source.TwitchGiftRedemption"/>

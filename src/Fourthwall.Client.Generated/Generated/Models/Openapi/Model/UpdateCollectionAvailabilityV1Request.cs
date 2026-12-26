@@ -11,19 +11,10 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Request to update collection availability
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class UpdateCollectionAvailabilityV1Request : IAdditionalDataHolder, IParsable
+    public partial class UpdateCollectionAvailabilityV1Request : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The available property</summary>
         public bool? Available { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.UpdateCollectionAvailabilityV1Request"/> and sets the default values.
-        /// </summary>
-        public UpdateCollectionAvailabilityV1Request()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -53,7 +44,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("available", Available);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

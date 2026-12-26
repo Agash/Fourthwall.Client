@@ -1,27 +1,18 @@
 # Fourthwall.Client.Sample
 
-Interactive sample for:
-
-- `Fourthwall.Client`
-- `Fourthwall.Client.DependencyInjection`
-- `Fourthwall.Client.AspNetCore`
-- `DevTunnels.Client`
-
-This sample:
-
-1. hosts a local ASP.NET Core webhook endpoint,
-2. validates Fourthwall webhook signatures,
-3. optionally exposes the endpoint publicly with Azure Dev Tunnels,
-4. prints normalized webhook events live in the console.
-
-## What it demonstrates
-
-- Fourthwall webhook handling with HMAC-SHA256 verification
-- ASP.NET Core integration via `Fourthwall.Client.AspNetCore`
-- optional public HTTPS exposure via `DevTunnels.Client`
-- interactive setup via `Spectre.Console`
-
-## Run
+Receives Fourthwall webhooks and prints them.
 
 ```bash
-dotnet run --project external/Fourthwall.Client/samples/Fourthwall.Client.Sample
+cd samples/Fourthwall.Client.Sample
+dotnet user-secrets set "Fourthwall:SigningSecret" "<value>"
+dotnet run --urls http://localhost:5202
+```
+
+Fourthwall needs a public address. A tunnel gives one, for example with [dev tunnels](https://aka.ms/devtunnels/docs):
+
+```bash
+devtunnel host -p 5202 --allow-anonymous
+```
+
+In the Fourthwall dashboard, create a webhook for `https://<tunnel>/webhooks/fourthwall` under Settings, For developers. The signing secret is shown
+there.

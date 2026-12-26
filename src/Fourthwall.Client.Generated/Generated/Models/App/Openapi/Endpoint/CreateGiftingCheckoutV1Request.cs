@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class CreateGiftingCheckoutV1Request : IAdditionalDataHolder, IParsable
+    public partial class CreateGiftingCheckoutV1Request : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Display currency for the checkout. Defaults to the shop&apos;s currency.</summary>
         public global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.CreateGiftingCheckoutV1Request_currency? Currency { get; set; }
         /// <summary>The product offer to gift to live chat.</summary>
@@ -26,13 +24,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
 #endif
         /// <summary>How many gifts to purchase.</summary>
         public int? Quantity { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.CreateGiftingCheckoutV1Request"/> and sets the default values.
-        /// </summary>
-        public CreateGiftingCheckoutV1Request()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -66,7 +57,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.CreateGiftingCheckoutV1Request_currency>("currency", Currency);
             writer.WriteStringValue("offerId", OfferId);
             writer.WriteIntValue("quantity", Quantity);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

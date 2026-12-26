@@ -9,20 +9,11 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiProduct
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class UpdateOfferAvailabilityV1Request : IAdditionalDataHolder, IParsable
+    public partial class UpdateOfferAvailabilityV1Request : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The available property</summary>
         public bool? Available { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiProductEndpoint.UpdateOfferAvailabilityV1Request"/> and sets the default values.
-        /// </summary>
-        public UpdateOfferAvailabilityV1Request()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -52,7 +43,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.OpenApiProduct
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("available", Available);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

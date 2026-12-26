@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Webhook event
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class WebhookEventV1 : IAdditionalDataHolder, IParsable
+    public partial class WebhookEventV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>API version</summary>
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1_apiVersion? ApiVersion { get; set; }
         /// <summary>Event body as JSON string</summary>
@@ -66,13 +64,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public string Url { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1"/> and sets the default values.
-        /// </summary>
-        public WebhookEventV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1"/></returns>
@@ -119,7 +110,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.WebhookEventV1_type>("type", Type);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("url", Url);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

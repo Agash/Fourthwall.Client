@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductIm
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class ImageInput : IAdditionalDataHolder, IParsable
+    public partial class ImageInput : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Image height in pixels</summary>
         public int? Height { get; set; }
         /// <summary>Image URL</summary>
@@ -26,13 +24,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductIm
 #endif
         /// <summary>Image width in pixels</summary>
         public int? Width { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductImagesRequestV1.ImageInput"/> and sets the default values.
-        /// </summary>
-        public ImageInput()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -66,7 +57,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer.AttachProductIm
             writer.WriteIntValue("height", Height);
             writer.WriteStringValue("url", Url);
             writer.WriteIntValue("width", Width);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

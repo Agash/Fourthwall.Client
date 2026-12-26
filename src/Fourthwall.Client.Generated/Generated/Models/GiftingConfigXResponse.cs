@@ -13,10 +13,8 @@ namespace Fourthwall.Client.Generated.Models
     /// A shop&apos;s saved gifting rules.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class GiftingConfigXResponse : IAdditionalDataHolder, IParsable
+    public partial class GiftingConfigXResponse : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Master &quot;gift while live&quot; flag.</summary>
         public bool? Enabled { get; set; }
         /// <summary>Entry time limit in seconds (20-180), maps to the giveaway duration.</summary>
@@ -39,13 +37,6 @@ namespace Fourthwall.Client.Generated.Models
 #else
         public global::Fourthwall.Client.Generated.Models.GiftingConfigXResponse.GiftingConfigXResponse_shipping Shipping { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.GiftingConfigXResponse"/> and sets the default values.
-        /// </summary>
-        public GiftingConfigXResponse()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -83,7 +74,6 @@ namespace Fourthwall.Client.Generated.Models
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.GiftingConfigXResponse_platform>("platform", Platform);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.GiftingConfigXResponse.GiftingConfigXResponse_products>("products", Products);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.GiftingConfigXResponse.GiftingConfigXResponse_shipping>("shipping", Shipping);
-            writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.ProductsPolicyXResponse.AllProducts"/>, <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.ProductsPolicyXResponse.ExcludedProducts"/>, <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.ProductsPolicyXResponse.SelectedProducts"/>

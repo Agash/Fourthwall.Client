@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.Model.Requests
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OpenApiPromotionSelectedProducts : IAdditionalDataHolder, IParsable
+    public partial class OpenApiPromotionSelectedProducts : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The oncePerOrder property</summary>
         public bool? OncePerOrder { get; set; }
         /// <summary>The productIds property</summary>
@@ -24,13 +22,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.Model.Requests
 #else
         public List<Guid?> ProductIds { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.Model.Requests.Promotions.OpenApiPromotionSelectedProducts"/> and sets the default values.
-        /// </summary>
-        public OpenApiPromotionSelectedProducts()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -62,7 +53,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.Model.Requests
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("oncePerOrder", OncePerOrder);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("productIds", ProductIds);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

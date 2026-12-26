@@ -1,4 +1,4 @@
-﻿namespace Fourthwall.Client.Options;
+namespace Fourthwall.Client.Options;
 
 /// <summary>
 /// Identifies which Fourthwall webhook signature header should be validated.

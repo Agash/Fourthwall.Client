@@ -9,11 +9,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Designpipeline
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DesignPipelineRegionV1 : IAdditionalDataHolder, IParsable
+    public partial class DesignPipelineRegionV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Image height in pixels. Provide with `width` so the image can be registered as a reusable media asset.</summary>
         public int? Height { get; set; }
         /// <summary>Id of a media image already saved via `POST /open-api/v1.0/media/images`. When set, the region renders that saved image and `url` is ignored — letting one upload back many previews without re-registering. Required unless `url` is given.</summary>
@@ -52,13 +50,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Designpipeline
 #endif
         /// <summary>Image width in pixels. Provide with `height` so the image can be registered as a reusable media asset.</summary>
         public int? Width { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Designpipeline.DesignPipelineRegionV1"/> and sets the default values.
-        /// </summary>
-        public DesignPipelineRegionV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -100,7 +91,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Designpipeline
             writer.WriteStringValue("region", Region);
             writer.WriteStringValue("url", Url);
             writer.WriteIntValue("width", Width);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

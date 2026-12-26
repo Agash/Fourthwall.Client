@@ -13,7 +13,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OfferFullV1 : IAdditionalDataHolder, IParsable
+    public partial class OfferFullV1 : IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The access property</summary>
@@ -24,8 +24,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
 #else
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1.OfferFullV1_access Access { get; set; }
 #endif
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The additionalInformation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,13 +119,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
         public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.OfferVariantV1> Variants { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1"/> and sets the default values.
-        /// </summary>
-        public OfferFullV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1"/></returns>
@@ -184,7 +175,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
             writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferFullV1_type>("type", Type);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.OfferVariantV1>("variants", Variants);
-            writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Archived"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Hidden"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Private"/>, <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferAccessV1.Public"/>

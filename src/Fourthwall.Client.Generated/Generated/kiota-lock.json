@@ -1,5 +1,5 @@
 {
-  "descriptionHash": "D3E385D2498E6E82063DA6D884E82B26DC148D9AC7EF077E7AC84DACF66741A1F586BAFA62F63F87F4B4EF740BBA95FA1F7662A53DD55E8DC72A184C395B6E54",
+  "descriptionHash": "197AE1FB05543163BB255D28BDAE444A61CE04742EB8D39C151FC32974F9A1820C44CBB6D351CEAF8881785ECC8D154120ED1F2825A90E0EA479143D563B33A0",
   "descriptionLocation": "../../../specs/fourthwall-platform.json",
   "lockFileVersion": "1.0.0",
   "kiotaVersion": "1.40.0",
@@ -8,8 +8,8 @@
   "clientNamespaceName": "Fourthwall.Client.Generated",
   "language": "CSharp",
   "usesBackingStore": false,
-  "excludeBackwardCompatible": false,
-  "includeAdditionalData": true,
+  "excludeBackwardCompatible": true,
+  "includeAdditionalData": false,
   "disableSSLValidation": false,
   "serializers": [
     "Microsoft.Kiota.Serialization.Json.JsonSerializationWriterFactory",

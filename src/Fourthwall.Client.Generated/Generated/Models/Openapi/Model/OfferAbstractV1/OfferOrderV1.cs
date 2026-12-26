@@ -10,11 +10,9 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class OfferOrderV1 : IAdditionalDataHolder, IParsable
+    public partial class OfferOrderV1 : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,13 +62,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.OfferVariantWithQuantityV1 Variant { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferOrderV1"/> and sets the default values.
-        /// </summary>
-        public OfferOrderV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferOrderV1"/></returns>
@@ -109,7 +100,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Image>("primaryImage", PrimaryImage);
             writer.WriteStringValue("slug", Slug);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.OfferAbstractV1.OfferVariantAbstractV1.OfferVariantWithQuantityV1>("variant", Variant);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

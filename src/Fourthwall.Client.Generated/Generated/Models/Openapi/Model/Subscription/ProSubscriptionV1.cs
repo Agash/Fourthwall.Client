@@ -9,7 +9,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class ProSubscriptionV1 : IAdditionalDataHolder, IParsable
+    public partial class ProSubscriptionV1 : IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The activeFrom property</summary>
@@ -28,8 +28,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
 #else
         public string ActiveTo { get; set; }
 #endif
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +69,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
         public global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.SubscriptionUsageV1 Usage { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.ProSubscriptionV1"/> and sets the default values.
-        /// </summary>
-        public ProSubscriptionV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.ProSubscriptionV1"/></returns>
@@ -118,7 +109,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Subscription
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.PlanSummaryV1>("plan", Plan);
             writer.WriteStringValue("status", Status);
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Subscription.SubscriptionUsageV1>("usage", Usage);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

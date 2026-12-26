@@ -9,22 +9,13 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class FulfillmentItem : IAdditionalDataHolder, IParsable
+    public partial class FulfillmentItem : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The quantity property</summary>
         public int? Quantity { get; set; }
         /// <summary>The variantId property</summary>
         public Guid? VariantId { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.FulfillmentItem"/> and sets the default values.
-        /// </summary>
-        public FulfillmentItem()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -56,7 +47,6 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("quantity", Quantity);
             writer.WriteGuidValue("variantId", VariantId);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

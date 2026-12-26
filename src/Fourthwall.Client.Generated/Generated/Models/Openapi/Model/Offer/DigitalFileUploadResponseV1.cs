@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
     /// Response containing a presigned upload URL for a digital file
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class DigitalFileUploadResponseV1 : IAdditionalDataHolder, IParsable
+    public partial class DigitalFileUploadResponseV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The file URL reference to use when confirming the upload</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,13 +29,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
 #else
         public string UploadUrl { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.DigitalFileUploadResponseV1"/> and sets the default values.
-        /// </summary>
-        public DigitalFileUploadResponseV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -69,7 +60,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("fileUrl", FileUrl);
             writer.WriteStringValue("uploadUrl", UploadUrl);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

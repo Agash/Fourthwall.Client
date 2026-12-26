@@ -1,23 +1,15 @@
-﻿namespace Fourthwall.Client.Options;
+namespace Fourthwall.Client.Options;
 
-/// <summary>
-/// Represents the options used to validate and process a Fourthwall webhook delivery.
-/// </summary>
+/// <summary>How the deliveries of one webhook are verified.</summary>
 public sealed class FourthwallWebhookOptions
 {
     /// <summary>
-    /// Gets or sets the HMAC signing secret used to verify the request body.
-    /// When <see langword="null"/> or empty, signature verification is skipped entirely
-    /// and the raw payload is deserialized without authentication.
-    /// When a value is provided, the request must carry a valid HMAC-SHA256 signature
-    /// in the header corresponding to <see cref="SignatureMode"/>.
+    /// Gets the secret the deliveries are signed with. Null accepts deliveries without checking a signature; their
+    /// results then say that they are not authenticated.
     /// </summary>
-    public string? SigningSecret { get; init; }
+    public required string? SigningSecret { get; init; }
 
-    /// <summary>
-    /// Gets or sets the signature validation mode. Only relevant when
-    /// <see cref="SigningSecret"/> is provided.
-    /// </summary>
+    /// <summary>Gets which kind of webhook signs the deliveries, which decides the signature's header.</summary>
     public FourthwallWebhookSignatureMode SignatureMode { get; init; } =
         FourthwallWebhookSignatureMode.ShopWebhook;
 }

@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Paginated list of grouped product templates
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ProductTemplateGroupedListV1 : IAdditionalDataHolder, IParsable
+    public partial class ProductTemplateGroupedListV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>List of grouped product template summaries</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -25,13 +23,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
 #endif
         /// <summary>Total number of grouped product templates matching the query</summary>
         public int? Total { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateGroupedListV1"/> and sets the default values.
-        /// </summary>
-        public ProductTemplateGroupedListV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -63,7 +54,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateGroupedSummaryV1>("results", Results);
             writer.WriteIntValue("total", Total);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

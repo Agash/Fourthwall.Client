@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Detailed product template information
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ProductTemplateV1 : IAdditionalDataHolder, IParsable
+    public partial class ProductTemplateV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Brand name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,13 +114,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         /// <summary>Whether this product can be rendered by the backend rendering pipeline (V3 Instant Designer, excluding KNITWISE). Products where this is false may have null regionIds on customizable areas and cannot be used with the design pipeline.</summary>
         public bool? SupportsBackendRendering { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateV1"/> and sets the default values.
-        /// </summary>
-        public ProductTemplateV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateV1"/></returns>
@@ -177,7 +168,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteObjectValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.SizeGuideV1>("sizeGuide", SizeGuide);
             writer.WriteStringValue("slug", Slug);
             writer.WriteBoolValue("supportsBackendRendering", SupportsBackendRendering);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

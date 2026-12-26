@@ -11,10 +11,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     /// Product template grouped by product family, with production method variants
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ProductTemplateGroupedSummaryV1 : IAdditionalDataHolder, IParsable
+    public partial class ProductTemplateGroupedSummaryV1 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Base price for the recommended variant</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,13 +72,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public List<global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateVariantV1> Variants { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateGroupedSummaryV1"/> and sets the default values.
-        /// </summary>
-        public ProductTemplateGroupedSummaryV1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateGroupedSummaryV1"/></returns>
@@ -123,7 +114,6 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
             writer.WriteBoolValue("supportsBackendRendering", SupportsBackendRendering);
             writer.WriteStringValue("thumbnail", Thumbnail);
             writer.WriteCollectionOfObjectValues<global::Fourthwall.Client.Generated.Models.Openapi.Model.ProductTemplateVariantV1>("variants", Variants);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }
