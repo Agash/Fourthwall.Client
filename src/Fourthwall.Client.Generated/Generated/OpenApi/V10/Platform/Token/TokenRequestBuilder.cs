@@ -36,22 +36,31 @@ namespace Fourthwall.Client.Generated.OpenApi.V10.Platform.Token
         /// <summary>
         /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*OAuth 2.0 token endpoint. Supports &apos;authorization_code&apos; grant type for exchanging authorization codes for tokens, and &apos;refresh_token&apos; grant type for refreshing access tokens.
         /// </summary>
-        /// <returns>A <see cref="UntypedNode"/></returns>
+        /// <returns>A <see cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenResponse"/></returns>
         /// <param name="body">OAuth 2.0 token request</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<UntypedNode?> PostAsync(global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenResponse?> PostAsync(global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<UntypedNode> PostAsync(global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenResponse> PostAsync(global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.TokenRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<UntypedNode>(requestInfo, UntypedNode.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenErrorResponse.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenResponse>(requestInfo, global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.PlatformTokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// *Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*OAuth 2.0 token endpoint. Supports &apos;authorization_code&apos; grant type for exchanging authorization codes for tokens, and &apos;refresh_token&apos; grant type for refreshing access tokens.

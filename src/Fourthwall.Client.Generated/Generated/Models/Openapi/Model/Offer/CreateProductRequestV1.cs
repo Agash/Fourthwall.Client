@@ -38,14 +38,8 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
 #else
         public global::Fourthwall.Client.Generated.Models.CreateDigitalProductRequestV1 CreateDigitalProductRequestV1 { get; set; }
 #endif
-        /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
+        /// <summary>Kind of product to create.</summary>
+        public global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.CreateProductRequestV1_type? Type { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -56,19 +50,19 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             var result = new global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.CreateProductRequestV1();
-            if("CreateCustomizationProductRequestV1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            if("customization".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.CreateCustomizationProductRequestV1 = new global::Fourthwall.Client.Generated.Models.CreateCustomizationProductRequestV1();
             }
-            else if("CreateDesignProductRequestV1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            else if("design".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.CreateDesignProductRequestV1 = new global::Fourthwall.Client.Generated.Models.CreateDesignProductRequestV1();
             }
-            else if("CreateDigitalProductRequestV1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            else if("digital".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.CreateDigitalProductRequestV1 = new global::Fourthwall.Client.Generated.Models.CreateDigitalProductRequestV1();
             }
-            else if(parseNode.GetStringValue() is string typeValue)
+            else if(parseNode.GetEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.CreateProductRequestV1_type>() is global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.CreateProductRequestV1_type typeValue)
             {
                 result.Type = typeValue;
             }
@@ -115,7 +109,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model.Offer
             }
             else if(Type != null)
             {
-                writer.WriteStringValue(null, Type);
+                writer.WriteEnumValue<global::Fourthwall.Client.Generated.Models.Openapi.Model.Offer.CreateProductRequestV1_type>(null, Type);
             }
         }
     }

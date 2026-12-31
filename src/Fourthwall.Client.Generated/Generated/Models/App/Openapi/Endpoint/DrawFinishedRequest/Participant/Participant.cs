@@ -31,7 +31,7 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.DrawFinishedRe
             var mappingValue = parseNode.GetChildNode("service")?.GetStringValue();
             return mappingValue switch
             {
-                "com.fourthwall.app.openapi.endpoint.DrawFinishedRequest.Participant.Twitch" => new global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.DrawFinishedRequest.Participant.Twitch(),
+                "TWITCH" => new global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.DrawFinishedRequest.Participant.Twitch(),
                 _ => new global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.DrawFinishedRequest.Participant.Participant(),
             };
         }

@@ -13,13 +13,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
     #pragma warning restore CS1591
     {
         /// <summary>The quantity property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Quantity { get; set; }
-#nullable restore
-#else
-        public string Quantity { get; set; }
-#endif
+        public int? Quantity { get; set; }
         /// <summary>The variantId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,7 +40,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "quantity", n => { Quantity = n.GetStringValue(); } },
+                { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "variantId", n => { VariantId = n.GetStringValue(); } },
             };
         }
@@ -57,7 +51,7 @@ namespace Fourthwall.Client.Generated.Models.Openapi.Model
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("quantity", Quantity);
+            writer.WriteIntValue("quantity", Quantity);
             writer.WriteStringValue("variantId", VariantId);
         }
     }

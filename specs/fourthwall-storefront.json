@@ -2804,10 +2804,6 @@
           "negative": {
             "type": "boolean"
           },
-          "currencyScale": {
-            "type": "integer",
-            "format": "int32"
-          },
           "moreThanZero": {
             "type": "boolean"
           },
@@ -2816,6 +2812,10 @@
           },
           "zeroOrLess": {
             "type": "boolean"
+          },
+          "currencyScale": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "title": "Money"
@@ -5280,7 +5280,7 @@
           "Order Events"
         ],
         "summary": "Gift Purchase",
-        "description": "Fired when a gift card is purchased.",
+        "description": "Fired when a supporter buys a product as a gift, or when a draw starts for a giveaway that the creator pays for. Buying a gift card doesn't fire it.",
         "operationId": "webhook-gift-purchase",
         "requestBody": {
           "content": {

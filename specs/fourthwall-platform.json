@@ -1654,7 +1654,7 @@
           "Gifting"
         ],
         "summary": "Finish draw",
-        "description": "*Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*\n\nFinish draw and select winners",
+        "description": "*Rate limit: 100 requests / 10 seconds per shop. See [Rate limiting](/guides/rate-limiting).*\n\nFinishes the draw with the winners your app picked. Send only the winners in `participants`, at most one for each gift in the draw. Fourthwall doesn't pick winners.",
         "externalDocs": {
           "url": "https://docs.fourthwall.com/api-reference/platform/gifting/finish-draw"
         },
@@ -4684,7 +4684,29 @@
             "description": "OK",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.PlatformTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.PlatformTokenErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.PlatformTokenErrorResponse"
+                }
               }
             }
           },
@@ -4700,6 +4722,16 @@
                       "status": 429
                     }
                   }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.fourthwall.app.openapi.endpoint.PlatformTokenErrorResponse"
                 }
               }
             }
@@ -11836,7 +11868,10 @@
       },
       "com.fourthwall.app.openapi.endpoint.StreamingStartedRequest.Service": {
         "discriminator": {
-          "propertyName": "type"
+          "propertyName": "type",
+          "mapping": {
+            "TWITCH": "#/components/schemas/com.fourthwall.app.openapi.endpoint.StreamingStartedRequest.Service.Twitch"
+          }
         },
         "properties": {
           "type": {
@@ -11864,6 +11899,15 @@
               },
               "thumbnailUrl": {
                 "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "TWITCH"
               }
             }
           }
@@ -13908,7 +13952,10 @@
       },
       "com.fourthwall.app.openapi.endpoint.DrawFinishedRequest.Participant": {
         "discriminator": {
-          "propertyName": "service"
+          "propertyName": "service",
+          "mapping": {
+            "TWITCH": "#/components/schemas/com.fourthwall.app.openapi.endpoint.DrawFinishedRequest.Participant.Twitch"
+          }
         },
         "properties": {
           "service": {
@@ -13933,6 +13980,15 @@
               },
               "userName": {
                 "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "service": {
+                "type": "string",
+                "const": "TWITCH"
               }
             }
           }
@@ -15952,7 +16008,17 @@
               },
               "publishOnCreate": {
                 "type": "boolean",
-                "description": "Publish the product immediately on creation. Defaults to false (product stays hidden)."
+                "description": "Publish the product immediately on creation. Defaults to false (product stays hidden).",
+                "example": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "customization"
               }
             }
           }
@@ -16015,7 +16081,17 @@
               },
               "publishOnCreate": {
                 "type": "boolean",
-                "description": "Publish the product immediately on creation. Defaults to false (product stays hidden)."
+                "description": "Publish the product immediately on creation. Defaults to false (product stays hidden).",
+                "example": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "design"
               }
             }
           }
@@ -16054,7 +16130,17 @@
               },
               "publishOnCreate": {
                 "type": "boolean",
-                "description": "Publish the product immediately on creation. Defaults to false (product stays hidden)."
+                "description": "Publish the product immediately on creation. Defaults to false (product stays hidden).",
+                "example": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "digital"
               }
             }
           }
@@ -16108,7 +16194,12 @@
         "type": "object",
         "description": "Request to create a product. The shape is discriminated by the `type` field.",
         "discriminator": {
-          "propertyName": "type"
+          "propertyName": "type",
+          "mapping": {
+            "design": "#/components/schemas/CreateDesignProductRequestV1",
+            "digital": "#/components/schemas/CreateDigitalProductRequestV1",
+            "customization": "#/components/schemas/CreateCustomizationProductRequestV1"
+          }
         },
         "oneOf": [
           {
@@ -16123,7 +16214,13 @@
         ],
         "properties": {
           "type": {
-            "type": "string"
+            "type": "string",
+            "description": "Kind of product to create.",
+            "enum": [
+              "design",
+              "digital",
+              "customization"
+            ]
           }
         },
         "required": [
@@ -16176,7 +16273,10 @@
             "description": "ID of the created product"
           },
           "customizationId": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Customization used to back the product, when applicable"
           },
           "images": {
@@ -16349,6 +16449,56 @@
           "grant_type"
         ],
         "title": "Token Request"
+      },
+      "com.fourthwall.app.openapi.endpoint.PlatformTokenResponse": {
+        "type": "object",
+        "description": "OAuth 2.0 token response",
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "description": "OAuth access token. Send it to the Platform API as `Authorization: Bearer <token>`."
+          },
+          "refresh_token": {
+            "type": "string",
+            "description": "Refresh token. Exchange it for a new access token with the `refresh_token` grant type."
+          },
+          "token_type": {
+            "type": "string",
+            "description": "Token type",
+            "example": "Bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of seconds until the access token expires."
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_in",
+          "refresh_token",
+          "token_type"
+        ],
+        "title": "Platform Token Response"
+      },
+      "com.fourthwall.app.openapi.endpoint.PlatformTokenErrorResponse": {
+        "type": "object",
+        "description": "OAuth 2.0 error response",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error code"
+          },
+          "error_description": {
+            "type": "string",
+            "description": "Human-readable error description"
+          }
+        },
+        "required": [
+          "error",
+          "error_description"
+        ],
+        "title": "Platform Token Error Response"
       },
       "com.fourthwall.openapi.model.media.RequestUploadUrlV1": {
         "type": "object",
@@ -17307,7 +17457,8 @@
             "minLength": 1
           },
           "quantity": {
-            "type": "string",
+            "type": "integer",
+            "format": "int32",
             "example": 2,
             "minimum": 1
           }
@@ -17605,7 +17756,8 @@
             "$ref": "#/components/schemas/com.fourthwall.openapi.model.designpipeline.DesignPipelineProfitMarginV1"
           },
           "publishOnCreate": {
-            "type": "boolean"
+            "type": "boolean",
+            "example": false
           }
         },
         "required": [
@@ -20907,10 +21059,6 @@
           "negative": {
             "type": "boolean"
           },
-          "currencyScale": {
-            "type": "integer",
-            "format": "int32"
-          },
           "moreThanZero": {
             "type": "boolean"
           },
@@ -20919,6 +21067,10 @@
           },
           "zeroOrLess": {
             "type": "boolean"
+          },
+          "currencyScale": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "title": "Money"
@@ -21196,7 +21348,7 @@
           "Order Events"
         ],
         "summary": "Gift Purchase",
-        "description": "Fired when a gift card is purchased.",
+        "description": "Fired when a supporter buys a product as a gift, or when a draw starts for a giveaway that the creator pays for. Buying a gift card doesn't fire it.",
         "operationId": "webhook-gift-purchase",
         "requestBody": {
           "content": {

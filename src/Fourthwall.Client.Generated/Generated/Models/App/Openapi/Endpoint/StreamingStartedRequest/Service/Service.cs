@@ -31,7 +31,7 @@ namespace Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.StreamingStart
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             return mappingValue switch
             {
-                "com.fourthwall.app.openapi.endpoint.StreamingStartedRequest.Service.Twitch" => new global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.StreamingStartedRequest.Service.Twitch(),
+                "TWITCH" => new global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.StreamingStartedRequest.Service.Twitch(),
                 _ => new global::Fourthwall.Client.Generated.Models.App.Openapi.Endpoint.StreamingStartedRequest.Service.Service(),
             };
         }
