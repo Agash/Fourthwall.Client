@@ -87,14 +87,19 @@ public sealed class FourthwallOAuthClient(
                 cancellationToken
             )
             .ConfigureAwait(false);
-        FourthwallToken token = await response
+        FourthwallTokenAnswer answer = await response
             .Content.ReadFromJsonAsync(
-                FourthwallJsonSerializerContext.Default.FourthwallToken,
+                FourthwallJsonSerializerContext.Default.FourthwallTokenAnswer,
                 cancellationToken
             )
             .ConfigureAwait(false)
             ?? throw new JsonException("Fourthwall answered the token request with null.");
-        return token with { ExpiresAt = _time.GetUtcNow().AddSeconds(token.ExpiresInSeconds) };
+        return new FourthwallToken
+        {
+            AccessToken = answer.AccessToken,
+            RefreshToken = answer.RefreshToken,
+            ExpiresAt = _time.GetUtcNow().AddSeconds(answer.ExpiresInSeconds),
+        };
     }
 
     private async Task<HttpResponseMessage> PostAsync(
