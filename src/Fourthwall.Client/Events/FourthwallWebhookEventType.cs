@@ -1,7 +1,9 @@
 namespace Fourthwall.Client.Events;
 
 /// <summary>
-/// Defines known Fourthwall webhook event type names.
+/// The names of Fourthwall's webhook event types. A webhook can also be registered for the membership post, series,
+/// tag and tier types, but Fourthwall does not document their payloads: they arrive as
+/// <see cref="FourthwallUnknownWebhookEvent"/>.
 /// </summary>
 public static class FourthwallWebhookEventType
 {
@@ -23,7 +25,7 @@ public static class FourthwallWebhookEventType
     /// <summary>A supporter's membership subscription changed (tier, billing cycle, etc.).</summary>
     public const string SubscriptionChanged = "SUBSCRIPTION_CHANGED";
 
-    /// <summary>A gift purchase was made.</summary>
+    /// <summary>A gift purchase was made, or a draw started for a giveaway that the creator pays for.</summary>
     public const string GiftPurchase = "GIFT_PURCHASE";
 
     /// <summary>A gift draw started.</summary>
@@ -38,7 +40,7 @@ public static class FourthwallWebhookEventType
     /// <summary>A product was updated.</summary>
     public const string ProductUpdated = "PRODUCT_UPDATED";
 
-    /// <summary>A collection was updated.</summary>
+    /// <summary>A collection was created or updated.</summary>
     public const string CollectionUpdated = "COLLECTION_UPDATED";
 
     /// <summary>A promotion was created.</summary>
