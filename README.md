@@ -54,16 +54,20 @@ app.MapFourthwallWebhook("/webhooks/fourthwall", options, (received, context, ct
 });
 ```
 
-- Every event type Fourthwall documents has its own record; the names are in `FourthwallWebhookEventType`. A type the
-  library does not know arrives as `FourthwallUnknownWebhookEvent` with its data.
-- A webhook of a shop is signed differently from one of a platform app: set `SignatureMode` to `PlatformAppWebhook` for an
-  app.
-- `SigningSecret = null` skips the check, and `IsAuthenticated` is then false on every result.
+- Every event Fourthwall documents has its own record; the names are in `FourthwallWebhookEventType`. The membership
+  post, series, tag and tier events have no documented payload: they arrive as `FourthwallUnknownWebhookEvent` with
+  their data, like any type added later.
+- The signing secret of a shop is in its dashboard under Settings, For developers. For the webhook of a platform app set
+  `SignatureMode` to `PlatformAppWebhook` and `SigningSecret` to the app's HMAC key.
+- Without a secret the handler throws. `RequireValidSignature = false` accepts unsigned deliveries, for a test; the
+  result's `IsAuthenticated` then says whether the signature matched.
 
 What Fourthwall does with your answer:
 
 - It waits 5 seconds, so queue long work.
-- A timeout is retried three times. Other 4xx and 5xx answers are not retried, and `410 Gone` deletes the webhook.
+- A timeout and a 4xx or 5xx answer are retried four times, after 1 minute, 10 minutes, 1 hour and 3 hours.
+  `410 Gone` deletes the webhook instead.
+- A delivery can arrive twice, with the same `Id`, and later than a newer one.
 - The API lists events for 30 days, which recovers missed ones.
 
 Outside ASP.NET Core, read the request into a `WebhookRequest` and call `FourthwallWebhookHandler.HandleAsync`.

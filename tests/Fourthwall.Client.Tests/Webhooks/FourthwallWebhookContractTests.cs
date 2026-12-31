@@ -108,7 +108,7 @@ public sealed class FourthwallWebhookContractTests(TestContext testContext)
                     """
                 ),
             },
-            new FourthwallWebhookOptions { SigningSecret = null },
+            new FourthwallWebhookOptions { RequireValidSignature = false },
             testContext.CancellationToken
         );
 }

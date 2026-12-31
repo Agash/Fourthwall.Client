@@ -84,28 +84,37 @@ public sealed class FourthwallWebhookHandlerTests(TestContext testContext)
     }
 
     [TestMethod]
-    public async Task HandleAsync_WithoutSecret_ReadsTheEventAsUnauthenticated()
+    [DataRow(Secret, true)]
+    [DataRow("another secret", false)]
+    [DataRow(null, false)]
+    public async Task HandleAsync_SignatureNotRequired_SaysWhetherItMatched(
+        string? secret,
+        bool isAuthenticated
+    )
     {
         WebhookHandleResult<FourthwallWebhookEvent> result = await HandleAsync(
             Delivery,
             FourthwallWebhookHeaders.ShopSignature,
-            "aW52YWxpZA==",
-            secret: null
+            Sign(Delivery, Secret),
+            secret,
+            requireValidSignature: false
         );
 
         Assert.AreEqual(200, result.Response.StatusCode);
-        Assert.IsFalse(result.IsAuthenticated);
+        Assert.AreEqual(isAuthenticated, result.IsAuthenticated);
         Assert.IsNotNull(result.Event);
     }
 
     [TestMethod]
-    public async Task HandleAsync_EmptySecret_Throws() =>
+    [DataRow(null)]
+    [DataRow("")]
+    public async Task HandleAsync_NoSecret_Throws(string? secret) =>
         await Assert.ThrowsAsync<ArgumentException>(() =>
             HandleAsync(
                 Delivery,
                 FourthwallWebhookHeaders.ShopSignature,
                 Sign(Delivery, Secret),
-                secret: string.Empty
+                secret
             )
         );
 
@@ -136,7 +145,8 @@ public sealed class FourthwallWebhookHandlerTests(TestContext testContext)
         string header,
         string signature,
         string? secret,
-        FourthwallWebhookSignatureMode mode = FourthwallWebhookSignatureMode.ShopWebhook
+        FourthwallWebhookSignatureMode mode = FourthwallWebhookSignatureMode.ShopWebhook,
+        bool requireValidSignature = true
     )
     {
         WebhookRequest request = new()
@@ -150,7 +160,12 @@ public sealed class FourthwallWebhookHandlerTests(TestContext testContext)
             },
             Body = Encoding.UTF8.GetBytes(body),
         };
-        FourthwallWebhookOptions options = new() { SigningSecret = secret, SignatureMode = mode };
+        FourthwallWebhookOptions options = new()
+        {
+            SigningSecret = secret,
+            SignatureMode = mode,
+            RequireValidSignature = requireValidSignature,
+        };
         return new FourthwallWebhookHandler().HandleAsync(
             request,
             options,

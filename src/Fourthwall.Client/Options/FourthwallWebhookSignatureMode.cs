@@ -1,17 +1,11 @@
 namespace Fourthwall.Client.Options;
 
-/// <summary>
-/// Identifies which Fourthwall webhook signature header should be validated.
-/// </summary>
+/// <summary>Which kind of webhook signs the deliveries. Each kind has its own key and header.</summary>
 public enum FourthwallWebhookSignatureMode
 {
-    /// <summary>
-    /// Validates the standard shop webhook signature header.
-    /// </summary>
+    /// <summary>A webhook of one shop, signed with the shop's signing secret.</summary>
     ShopWebhook = 0,
 
-    /// <summary>
-    /// Validates the platform-app webhook signature header.
-    /// </summary>
+    /// <summary>A webhook of a platform app, signed with the app's HMAC key.</summary>
     PlatformAppWebhook = 1,
 }

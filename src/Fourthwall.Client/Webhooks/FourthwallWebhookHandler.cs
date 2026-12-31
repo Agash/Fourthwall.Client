@@ -26,23 +26,32 @@ public sealed class FourthwallWebhookHandler
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(options);
 
-        if (options.SigningSecret is not { } secret)
+        if (options is { RequireValidSignature: true, SigningSecret: null })
         {
-            return Task.FromResult(Read(request.Body) with { IsAuthenticated = false });
+            throw new ArgumentException(
+                $"{nameof(options.SigningSecret)} is not set. Set it, or set {nameof(options.RequireValidSignature)} to false to accept unsigned deliveries.",
+                nameof(options)
+            );
         }
 
         string header =
             options.SignatureMode == FourthwallWebhookSignatureMode.PlatformAppWebhook
                 ? FourthwallWebhookHeaders.PlatformAppSignature
                 : FourthwallWebhookHeaders.ShopSignature;
-        return Task.FromResult(
-            WebhookSignature.IsBase64Hmac(
+        bool isSigned =
+            options.SigningSecret is { } secret
+            && WebhookSignature.IsBase64Hmac(
                 HashAlgorithmName.SHA256,
                 secret,
                 request.GetFirstHeaderValue(header),
                 request.Body
-            )
-                ? Read(request.Body)
+            );
+        return Task.FromResult(
+            isSigned || !options.RequireValidSignature
+                ? Read(request.Body) with
+                {
+                    IsAuthenticated = isSigned,
+                }
                 : WebhookHandleResult.Rejected<FourthwallWebhookEvent>(
                     (int)HttpStatusCode.Unauthorized,
                     $"The signature in '{header}' is missing or does not match."
